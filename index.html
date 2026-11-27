@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IM Cashback</title>
+
+  <!-- Inter Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --theme-primary: #2563eb;
+      --theme-secondary: #1e40af;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Professional Background Themes (Unique Executive Designs) */
+    .bg-pro-aurora {
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 10% -5%, color-mix(in srgb, var(--theme-primary) 22%, transparent) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 95% 15%, color-mix(in srgb, var(--theme-secondary) 18%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 65% 55% at 50% 105%, color-mix(in srgb, var(--theme-primary) 14%, transparent) 0%, transparent 60%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.45) 0px,
+          rgba(255, 255, 255, 0.45) 1px,
+          transparent 1px,
+          transparent 26px
+        );
+      background-attachment: fixed;
+    }
+
+    .bg-pro-vault {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--theme-primary) 16%, transparent) 0%, transparent 58%),
+        linear-gradient(30deg, rgba(148, 163, 184, 0.09) 12%, transparent 12.5%, transparent 87%, rgba(148, 163, 184, 0.09) 87.5%, rgba(148, 163, 184, 0.09)),
+        linear-gradient(150deg, rgba(148, 163, 184, 0.09) 12%, transparent 12.5%, transparent 87%, rgba(148, 163, 184, 0.09) 87.5%, rgba(148, 163, 184, 0.09)),
+        linear-gradient(60deg, color-mix(in srgb, var(--theme-primary) 5%, transparent) 25%, transparent 25.5%, transparent 75%, color-mix(in srgb, var(--theme-primary) 5%, transparent) 75%, color-mix(in srgb, var(--theme-primary) 5%, transparent));
+      background-size: 100% 100%, 48px 84px, 48px 84px, 48px 84px;
+      background-position: 0 0, 0 0, 0 0, 24px 42px;
+      background-attachment: fixed;
+    }
+
+    .bg-pro-obsidian {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--theme-primary) 30%, transparent) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.16) 0%, transparent 48%),
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, #0b1120 0%, #111827 100%);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+      background-attachment: fixed;
+    }
+
+    .bg-pro-silk {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(125deg, #ffffff 0%, color-mix(in srgb, var(--theme-primary) 8%, #f1f5f9) 38%, #f8fafc 65%, color-mix(in srgb, var(--theme-secondary) 10%, #eef2ff) 100%),
+        radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .bg-pro-mesh {
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(at 0% 0%, color-mix(in srgb, var(--theme-primary) 14%, transparent) 0px, transparent 52%),
+        radial-gradient(at 100% 10%, color-mix(in srgb, var(--theme-secondary) 12%, transparent) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, color-mix(in srgb, var(--theme-primary) 9%, transparent) 0px, transparent 55%),
+        radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+    }
+
+    .bg-pro-clean {
+      background-color: #f8fafc;
+      background-image: none;
+    }
+
+    .bg-theme-primary {
+      background-color: var(--theme-primary);
+    }
+
+    .bg-theme-gradient {
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    }
+
+    .text-theme-primary {
+      color: var(--theme-primary);
+    }
+
+    .border-theme-primary {
+      border-color: var(--theme-primary);
+    }
+
+    .btn-theme {
+      background-color: var(--theme-primary);
+      color: #ffffff;
+      transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+    }
+
+    .btn-theme:hover:not(:disabled) {
+      background-color: var(--theme-secondary);
+      transform: translateY(-1px);
+    }
+
+    .btn-theme:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-theme-outline {
+      color: var(--theme-primary);
+      border: 1.5px solid var(--theme-primary);
+      background-color: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .btn-theme-outline:hover:not(:disabled) {
+      background-color: var(--theme-primary);
+      color: #ffffff;
+    }
+
+    .btn-theme-outline:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .input-theme:focus {
+      outline: none;
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 18%, transparent);
+    }
+
+    .tab-btn-active {
+      background-color: var(--theme-primary);
+      color: #ffffff;
+      border-color: var(--theme-primary);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    /* Executive Receipt & Print Styling */
+    .receipt-hero-pattern {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    }
+
+    .receipt-perforation {
+      position: relative;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .receipt-perforation::before,
+    .receipt-perforation::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .receipt-perforation::before {
+      left: -11px;
+    }
+
+    .receipt-perforation::after {
+      right: -11px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      header,
+      footer,
+      .no-print,
+      #toastContainer,
+      #confirmModal {
+        display: none !important;
+      }
+
+      #customerView,
+      #shareView {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #page3Card,
+      #shareValidCard {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pro-aurora text-slate-900 min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== 1. HEADER & DYNAMIC BRANDING ==================== -->
+  <header class="bg-theme-gradient text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Dynamic Logo & Website Name -->
+      <a href="#" id="brandHomeLink" class="flex items-center gap-3 min-w-0 focus:outline-none">
+        <img
+          id="headerLogoImg"
+          src=""
+          alt="Website Logo"
+          class="hidden h-9 max-w-[135px] object-contain rounded-lg bg-white p-1 shadow-sm shrink-0"
+          onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');"
+        />
+        <div
+          id="headerLogoFallback"
+          class="h-9 w-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0"
+        >
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <span id="headerSiteName" class="font-bold text-base sm:text-lg tracking-tight truncate">
+          IM Cashback
+        </span>
+      </a>
+
+      <!-- Admin Navigation Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="navPortalBtn"
+          type="button"
+          class="hidden px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white/15 hover:bg-white/25 transition"
+        >
+          Portal
+        </button>
+        <button
+          id="navAdminBtn"
+          type="button"
+          class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 transition"
+        >
+          Admin Login
+        </button>
+        <button
+          id="navLogoutBtn"
+          type="button"
+          class="hidden px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-red-600/90 hover:bg-red-700 text-white transition"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. CUSTOMER PORTAL (3-STEP FLOW) ==================== -->
+  <main id="customerView" class="flex-1 w-full max-w-2xl mx-auto px-4 py-8 sm:py-10">
+
+    <!-- Step Progress Indicator -->
+    <div class="no-print mb-7 bg-white/85 backdrop-blur-sm border border-slate-200/80 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+        <div id="stepInd1" class="flex items-center gap-2 text-theme-primary">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center bg-theme-primary text-white text-xs font-bold">1</span>
+          <span>Verify Company</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-slate-200 mx-2 sm:mx-4"></div>
+        <div id="stepInd2" class="flex items-center gap-2 text-slate-400">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-200 text-slate-600 text-xs font-bold">2</span>
+          <span>Redeem Code</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-slate-200 mx-2 sm:mx-4"></div>
+        <div id="stepInd3" class="flex items-center gap-2 text-slate-400">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-200 text-slate-600 text-xs font-bold">3</span>
+          <span>Cashback Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 1: COMPANY VERIFICATION -->
+    <section id="page1Card" class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 p-6 sm:p-8 animate-fade-in">
+      <div class="mb-6">
+        <h1 id="homeHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Claim Your Exclusive Business Cashback
+        </h1>
+        <p id="homeWelcome" class="mt-2 text-sm sm:text-base text-slate-600">
+          Verify your registered company details below to unlock your exclusive IM Cashback reward.
+        </p>
+      </div>
+
+      <div id="page1Alert" class="hidden mb-5 p-4 rounded-xl text-sm font-medium border"></div>
+
+      <form id="verifyCompanyForm" class="space-y-4">
+        <div>
+          <label for="inputCompanyName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Company Name <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="inputCompanyName"
+            required
+            placeholder="e.g. Apex Industrial Supplies"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm sm:text-base input-theme"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputMobile" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Registered Mobile Number <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="tel"
+              id="inputMobile"
+              required
+              maxlength="13"
+              inputmode="numeric"
+              placeholder="e.g. 9876543210"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm sm:text-base input-theme"
+            />
+            <p id="inputMobileFeedback" class="hidden mt-1.5 text-xs font-medium"></p>
+          </div>
+
+          <div>
+            <label for="inputGst" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              GST Number (GSTIN) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputGst"
+              required
+              maxlength="15"
+              placeholder="e.g. 29ABCDE1234F1Z5"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm sm:text-base uppercase font-mono input-theme"
+            />
+            <p id="inputGstFeedback" class="hidden mt-1.5 text-xs font-medium"></p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base btn-theme shadow-sm mt-2"
+        >
+          Verify Company &amp; Continue
+        </button>
+      </form>
+
+      <div id="homeInstructionsWrap" class="mt-6 pt-5 border-t border-slate-100">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">How It Works</h3>
+        <p id="homeInstructions" class="text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CASHBACK CODE ENTRY -->
+    <section id="page2Card" class="hidden bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/90 p-6 sm:p-8 animate-fade-in">
+      <div class="mb-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-theme-gradient text-white mx-auto mb-3 flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+          </svg>
+        </div>
+        <h2 id="page2Heading" class="text-2xl font-extrabold text-slate-900">Special Cashback Offer</h2>
+        <p id="page2Message" class="mt-1.5 text-sm sm:text-base text-slate-600">
+          Enter your cashback code to reveal your cashback reward.
+        </p>
+      </div>
+
+      <div id="page2Alert" class="hidden mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+      <form id="redeemCodeForm" autocomplete="off" class="space-y-4">
+        <div>
+          <label id="page2InputLabel" for="inputCashbackCode" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Enter Cashback Code
+          </label>
+          <input
+            type="text"
+            id="inputCashbackCode"
+            required
+            placeholder="ENTER CODE"
+            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 text-center text-lg font-mono font-bold tracking-widest uppercase input-theme"
+          />
+        </div>
+        <button
+          type="submit"
+          id="redeemCodeBtn"
+          class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base btn-theme shadow-sm"
+        >
+          Verify &amp; Reveal Cashback
+        </button>
+      </form>
+    </section>
+
+    <!-- PAGE 3: SUCCESSFUL CASHBACK SCREEN (EXECUTIVE RECEIPT DESIGN) -->
+    <section id="page3Card" class="hidden bg-white rounded-3xl shadow-xl shadow-slate-300/50 border border-slate-200 overflow-hidden animate-fade-in">
+      <!-- Executive Voucher Header -->
+      <div class="receipt-hero-pattern text-white px-6 pt-6 pb-8 sm:px-8 sm:pt-7 sm:pb-9 relative">
+        <div class="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-white/20">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+            <span id="resReceiptBrand" class="text-xs font-bold uppercase tracking-widest text-white/95">IM Cashback</span>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm mb-3 shadow-inner">
+            <svg class="w-8 h-8 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 id="resSuccessHeading" class="text-lg sm:text-xl font-extrabold tracking-wide uppercase text-white/95">
+            CONGRATULATIONS! YOU WON CASHBACK!
+          </h2>
+
+          <div class="mt-4 inline-flex flex-col items-center px-7 py-3.5 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Approved Cashback Amount</span>
+            <div id="resAmountHero" class="text-4xl sm:text-5xl font-extrabold mt-0.5 tracking-tight">₹0</div>
+          </div>
+
+          <p id="resCompanyHero" class="mt-4 text-sm sm:text-base text-white font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Perforated Voucher Divider -->
+      <div class="receipt-perforation bg-white"></div>
+
+      <!-- Receipt Body -->
+      <div class="p-6 sm:p-8">
+        <!-- Status & Reference Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Reference Number</span>
+            <strong id="resReferenceId" class="text-sm sm:text-base font-mono font-bold text-slate-900"></strong>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Verified &amp; Approved
+          </span>
+        </div>
+
+        <!-- Structured Receipt Breakdown -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden mb-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            <div class="p-4 space-y-3.5">
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Company Name</span>
+                <strong id="resCompanyName" class="block text-sm font-bold text-slate-900 mt-0.5"></strong>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">GST Number (GSTIN)</span>
+                <strong id="resGstNumber" class="block text-sm font-mono font-semibold text-slate-800 mt-0.5"></strong>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Registered Mobile</span>
+                <strong id="resMobileNumber" class="block text-sm font-semibold text-slate-800 mt-0.5"></strong>
+              </div>
+            </div>
+            <div class="p-4 space-y-3.5 border-t sm:border-t-0 border-slate-200">
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cashback Reward</span>
+                <strong id="resAmountDetail" class="block text-base font-extrabold text-emerald-700 mt-0.5"></strong>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Promo Code Applied</span>
+                <strong id="resCodeUsed" class="inline-block mt-0.5 px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900"></strong>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Redemption Date &amp; Time</span>
+                <strong id="resRedemptionDate" class="block text-sm font-semibold text-slate-800 mt-0.5"></strong>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-3 bg-slate-100/80 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span><strong>Certificate Validity:</strong> Expires on <span id="resLinkExpiry" class="font-semibold text-slate-800"></span></span>
+            <span class="font-semibold text-slate-500">One-Time Business Claim</span>
+          </div>
+        </div>
+
+        <div class="no-print mt-5 text-center">
+          <button
+            type="button"
+            id="verifyAnotherBtn"
+            class="text-sm font-semibold text-slate-500 hover:text-slate-800 underline"
+          >
+            Verify Another Company
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. SHAREABLE CERTIFICATE VIEW (#share=<token>) ==================== -->
+  <main id="shareView" class="hidden flex-1 w-full max-w-2xl mx-auto px-4 py-8 sm:py-10 animate-fade-in">
+    <!-- Invalid / Expired Card -->
+    <section id="shareErrorCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
+      <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto mb-4 flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h2 id="shareErrorTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Share Link Expired or Invalid</h2>
+      <p id="shareErrorMsg" class="mt-2 text-sm sm:text-base text-slate-600"></p>
+      <div id="shareErrorTimes" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1"></div>
+      <button
+        type="button"
+        id="shareReturnBtn"
+        class="mt-6 px-6 py-3 rounded-xl font-bold text-sm btn-theme"
+      >
+        Return to Cashback Portal
+      </button>
+    </section>
+
+    <!-- Valid Read-Only Certificate Card -->
+    <section id="shareValidCard" class="hidden bg-white rounded-3xl shadow-xl shadow-slate-300/50 border border-slate-200 overflow-hidden">
+      <div class="receipt-hero-pattern text-white px-6 pt-6 pb-8 sm:px-8 sm:pt-7 sm:pb-9 text-center">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/20">
+          <span id="shareReceiptBrand" class="text-xs font-bold uppercase tracking-widest text-white/95">IM Cashback</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider">
+            Official Certificate
+          </span>
+        </div>
+        <h2 id="shareVerifiedHeading" class="text-lg sm:text-xl font-extrabold uppercase tracking-wide text-white/95">
+          VERIFIED CASHBACK REWARD
+        </h2>
+        <div class="mt-4 inline-flex flex-col items-center px-7 py-3.5 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Verified Reward Value</span>
+          <div id="shareAmountHero" class="text-4xl sm:text-5xl font-extrabold mt-0.5 tracking-tight"></div>
+        </div>
+        <p id="shareCompanyHero" class="mt-4 text-sm sm:text-base text-white font-semibold"></p>
+      </div>
+
+      <div class="receipt-perforation bg-white"></div>
+
+      <div class="p-6 sm:p-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Company Name</span>
+            <strong id="shareCompany" class="block text-sm sm:text-base text-slate-900 mt-0.5"></strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Cashback Reference ID</span>
+            <strong id="shareRefId" class="block text-sm sm:text-base font-mono text-slate-900 mt-0.5"></strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Link Created On</span>
+            <strong id="shareCreatedOn" class="block text-sm sm:text-base text-slate-900 mt-0.5"></strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Link Expires On</span>
+            <strong id="shareExpiresOn" class="block text-sm sm:text-base text-slate-900 mt-0.5"></strong>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900 mb-5">
+          <p id="shareVerifiedNote"></p>
+        </div>
+
+        <div class="no-print text-center">
+          <button
+            type="button"
+            id="printShareCertBtn"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm btn-theme shadow-sm inline-flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save Certificate</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. ADMIN LOGIN SCREEN (CLEAN - NO CREDENTIALS HINT) ==================== -->
+  <main id="adminLoginView" class="hidden flex-1 w-full max-w-md mx-auto px-4 py-12 animate-fade-in">
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl bg-theme-gradient text-white mx-auto mb-3 flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Admin Dashboard Login</h2>
+        <p class="text-sm text-slate-500 mt-1">Sign in with your administrator credentials.</p>
+      </div>
+
+      <div id="adminLoginAlert" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+      <form id="adminLoginForm" autocomplete="off" class="space-y-4">
+        <div>
+          <label for="adminLoginUsername" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Username / Email
+          </label>
+          <input
+            type="text"
+            id="adminLoginUsername"
+            required
+            placeholder="Enter username or email"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme"
+          />
+        </div>
+        <div>
+          <label for="adminLoginPassword" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Password
+          </label>
+          <input
+            type="password"
+            id="adminLoginPassword"
+            required
+            placeholder="Enter password"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme"
+          />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm btn-theme shadow-sm">
+          Sign In
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== 5. ADMIN DASHBOARD (5 TABS) ==================== -->
+  <main id="adminDashboardView" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 py-8 space-y-6 animate-fade-in">
+
+    <!-- 5-Tab Bar -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
+      <button type="button" class="admin-tab-btn tab-btn-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition" data-tab="tabStats">
+        Dashboard Stats
+      </button>
+      <button type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition" data-tab="tabSettings">
+        Website Settings
+      </button>
+      <button type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition" data-tab="tabCompanies">
+        Companies
+      </button>
+      <button type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition" data-tab="tabOffers">
+        Cashback Offers
+      </button>
+      <button type="button" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition" data-tab="tabRedemptions">
+        Redemptions
+      </button>
+    </div>
+
+    <!-- ===== TAB 1: DASHBOARD STATS ===== -->
+    <section id="tabStats" class="admin-tab-panel space-y-6 animate-fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase text-slate-500">Total Companies</span>
+          <div id="statTotalCompanies" class="text-3xl font-extrabold text-slate-900 mt-2">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase text-slate-500">Total Redemptions</span>
+          <div id="statTotalRedemptions" class="text-3xl font-extrabold text-theme-primary mt-2">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase text-slate-500">Total Cashback Paid</span>
+          <div id="statTotalPaid" class="text-3xl font-extrabold text-emerald-600 mt-2">₹0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase text-slate-500">Active Offers</span>
+          <div id="statActiveOffers" class="text-3xl font-extrabold text-indigo-600 mt-2">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase text-slate-500">Expired Share Links</span>
+          <div id="statExpiredLinks" class="text-3xl font-extrabold text-rose-600 mt-2">0</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Recent Redemptions</h3>
+        <div id="statsRecentList" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 2: WEBSITE SETTINGS & ADMIN CREDENTIALS ===== -->
+    <section id="tabSettings" class="admin-tab-panel hidden space-y-6 animate-fade-in">
+      <!-- Website Branding, Reward Text & Live OTP Settings -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Website Settings &amp; Branding</h2>
+        <p class="text-sm text-slate-500 mb-6">Changes apply immediately across the portal, browser title, header, footer, and reward screens.</p>
+
+        <form id="settingsForm" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Website Name *</label>
+              <input type="text" id="setSiteName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Share Link Expiry (Hours) *</label>
+              <input type="number" id="setExpiryHours" min="1" max="720" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Website Logo URL</label>
+              <input type="text" id="setLogoUrl" placeholder="https://example.com/logo.png" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Or Upload Logo Image</label>
+              <div class="flex items-center gap-2">
+                <input type="file" id="setLogoFile" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200" />
+                <button type="button" id="clearLogoBtn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Primary Theme Color</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="setPrimaryColor" value="#2563eb" class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer" />
+                <input type="text" id="setPrimaryHex" value="#2563eb" maxlength="7" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono input-theme" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Secondary Theme Color</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="setSecondaryColor" value="#1e40af" class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer" />
+                <input type="text" id="setSecondaryHex" value="#1e40af" maxlength="7" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono input-theme" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Professional Background Style</label>
+            <select id="setBgStyle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white input-theme">
+              <option value="aurora">Aurora Prism &amp; Silk Diagonal (Unique Default)</option>
+              <option value="vault">Fintech Geometric Vault</option>
+              <option value="obsidian">Obsidian &amp; Gold Executive Dark</option>
+              <option value="silk">Pearl Silk Corporate Ribbon</option>
+              <option value="mesh">Executive Gradient Mesh &amp; Dots</option>
+              <option value="clean">Clean Minimal Slate</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Website Heading (Page 1) *</label>
+            <input type="text" id="setHeading" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Welcome Message</label>
+            <textarea id="setWelcome" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Customer Instructions</label>
+            <textarea id="setInstructions" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme"></textarea>
+          </div>
+
+          <!-- Editable Redeem Cashback Code Page (Page 2) Text -->
+          <div class="pt-4 border-t border-slate-200 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Redeem Cashback Code Page (Page 2) Settings</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Redeem Page Heading *</label>
+                <input type="text" id="setPage2Heading" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Redeem Button Text *</label>
+                <input type="text" id="setPage2BtnText" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Redeem Page Message</label>
+              <input type="text" id="setPage2Message" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Code Input Label *</label>
+                <input type="text" id="setPage2InputLabel" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Code Input Placeholder</label>
+                <input type="text" id="setPage2InputPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Reward & Certificate Text -->
+          <div class="pt-4 border-t border-slate-200 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Cashback Reward Screen &amp; Certificate Text</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Success Screen Heading (After Code Entry) *</label>
+                <input type="text" id="setSuccessHeading" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Verified Reward Heading (Share Certificate) *</label>
+                <input type="text" id="setVerifiedHeading" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Verified Certificate Footer Note</label>
+              <input type="text" id="setVerifiedNote" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+          </div>
+
+          <!-- Contact & Footer -->
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Contact Details</label>
+              <input type="text" id="setContact" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Footer Text</label>
+              <input type="text" id="setFooter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="px-6 py-3 rounded-xl font-bold text-sm btn-theme shadow-sm">
+              Save Website Settings
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Dedicated Change Admin Username & Password Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Change Admin Username &amp; Password</h2>
+        <p class="text-sm text-slate-500 mb-5">Update your administrator login credentials securely.</p>
+
+        <div id="credsAlert" class="hidden mb-4 p-3.5 rounded-xl text-sm font-medium border"></div>
+
+        <form id="changeCredsForm" autocomplete="off" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Current Password *</label>
+            <input type="password" id="credCurrentPass" required placeholder="Enter current password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">New Username / Email *</label>
+            <input type="text" id="credNewUsername" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">New Password *</label>
+            <input type="password" id="credNewPass" required placeholder="Minimum 4 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Confirm New Password *</label>
+            <input type="password" id="credConfirmPass" required placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+          <div class="md:col-span-2 pt-1">
+            <button type="submit" class="px-6 py-3 rounded-xl font-bold text-sm btn-theme shadow-sm">
+              Update Admin Credentials
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== TAB 3: COMPANIES MANAGEMENT ===== -->
+    <section id="tabCompanies" class="admin-tab-panel hidden space-y-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add / Edit Company Form -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="companyFormTitle" class="text-lg font-bold text-slate-900">Add Approved Company</h3>
+            <button type="button" id="cancelCompanyEditBtn" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800 underline">Cancel Edit</button>
+          </div>
+          <form id="companyForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <input type="hidden" id="editCompanyOrigGst" />
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Company Name *</label>
+              <input type="text" id="compNameInput" required placeholder="e.g. Apex Industrial Supplies" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Registered Mobile *</label>
+              <input type="tel" id="compMobileInput" required maxlength="13" inputmode="numeric" placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              <p id="compMobileFeedback" class="hidden mt-1 text-[11px] font-medium"></p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">GST Number *</label>
+              <input type="text" id="compGstInput" required maxlength="15" placeholder="e.g. 29ABCDE1234F1Z5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase font-mono input-theme" />
+              <p id="compGstFeedback" class="hidden mt-1 text-[11px] font-medium"></p>
+            </div>
+            <div class="sm:col-span-3 pt-1">
+              <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-sm btn-theme">
+                Save Company
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Bulk CSV Upload -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Bulk Upload CSV</h3>
+            <p class="text-xs text-slate-500 mb-3">
+              Format: <code class="bg-slate-100 px-1 py-0.5 rounded">Company Name,Mobile,GST</code>
+            </p>
+            <input type="file" id="csvUploadInput" accept=".csv,.txt" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 mb-3" />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="uploadCsvBtn" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold btn-theme">
+              Import CSV
+            </button>
+            <button type="button" id="sampleCsvBtn" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
+              Sample CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approved Companies Table -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold text-slate-900">Approved Companies</h3>
+          <input
+            type="search"
+            id="companySearchInput"
+            placeholder="Search by name, mobile, or GST..."
+            class="w-full sm:w-80 px-3.5 py-2 rounded-xl border border-slate-300 text-sm input-theme"
+          />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                <th class="py-3 px-4 rounded-tl-lg">Company Name</th>
+                <th class="py-3 px-4">Mobile</th>
+                <th class="py-3 px-4">GST Number</th>
+                <th class="py-3 px-4 text-right rounded-tr-lg">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="companiesTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 4: CASHBACK OFFERS MANAGEMENT ===== -->
+    <section id="tabOffers" class="admin-tab-panel hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="offerFormTitle" class="text-lg font-bold text-slate-900">Create Cashback Offer</h3>
+          <button type="button" id="cancelOfferEditBtn" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800 underline">Cancel Edit</button>
+        </div>
+        <form id="offerForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3.5 items-end">
+          <input type="hidden" id="editOfferId" />
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Cashback Code *</label>
+            <input type="text" id="offerCodeInput" required placeholder="e.g. IM198" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase font-mono input-theme" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Cashback Amount (₹) *</label>
+            <input type="number" id="offerAmountInput" required min="1" placeholder="e.g. 2000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="offerStatusInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white input-theme">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl font-bold text-sm btn-theme">
+              Save Offer
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Configured Cashback Offers</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                <th class="py-3 px-4 rounded-tl-lg">Cashback Code</th>
+                <th class="py-3 px-4">Amount</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right rounded-tr-lg">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="offersTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 5: REDEMPTIONS MANAGEMENT ===== -->
+    <section id="tabRedemptions" class="admin-tab-panel hidden animate-fade-in">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Redeemed Companies</h3>
+            <p class="text-xs text-slate-500">One-time redemption enforced per GST Number.</p>
+          </div>
+          <button type="button" id="exportCsvBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition inline-flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export CSV Report</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                <th class="py-3 px-3 rounded-tl-lg">Company Name</th>
+                <th class="py-3 px-3">GST</th>
+                <th class="py-3 px-3">Code</th>
+                <th class="py-3 px-3">Amount</th>
+                <th class="py-3 px-3">Reference ID</th>
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3 rounded-tr-lg">Share Link</th>
+              </tr>
+            </thead>
+            <tbody id="redemptionsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-auto py-6 px-4 text-center text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto space-y-1.5">
+      <div id="footerContact" class="text-slate-400"></div>
+      <div id="footerText" class="font-medium text-slate-300">© 2026 IM Cashback. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmModalMsg" class="text-sm text-slate-600 mt-2"></p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button type="button" id="confirmModalCancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
+          Cancel
+        </button>
+        <button type="button" id="confirmModalOk" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. STORAGE KEYS & PRE-SEEDED INITIAL DATA
+         ========================================================================= */
+      const STORAGE_KEYS = {
+        SETTINGS: "cashback_portal_settings_v4",
+        ADMIN_CREDS: "cashback_portal_admin_creds_v4",
+        COMPANIES: "cashback_portal_companies_v4",
+        OFFERS: "cashback_portal_offers_v4",
+        REDEMPTIONS: "cashback_portal_redemptions_v4"
+      };
+
+      const DEFAULT_SETTINGS = {
+        siteName: "IM Cashback",
+        logoUrl: "",
+        heading: "Claim Your Exclusive Business Cashback",
+        welcomeMessage: "Verify your registered company details below to unlock your exclusive IM Cashback reward.",
+        primaryColor: "#2563eb",
+        secondaryColor: "#1e40af",
+        bgStyle: "aurora",
+        instructions:
+          "1. Enter your registered Company Name, Mobile Number, and GST Number.\n2. Click Verify Company & Continue to access the Redeem Code page.\n3. Enter your cashback code to reveal your instant cashback reward.",
+        page2Heading: "Special Cashback Offer",
+        page2Message: "Enter your cashback code to reveal your cashback reward.",
+        page2InputLabel: "Enter Cashback Code",
+        page2InputPlaceholder: "ENTER CODE",
+        page2BtnText: "Verify & Reveal Cashback",
+        successHeading: "CONGRATULATIONS! YOU WON CASHBACK!",
+        verifiedHeading: "VERIFIED CASHBACK REWARD",
+        verifiedNote: "This is a read-only verification certificate. Sharing this link does not permit another cashback redemption.",
+        contactDetails: "Support: support@imcashback.in | +91 98765 43210",
+        footerText: "© 2026 IM Cashback. All rights reserved.",
+        linkExpiryHours: 24
+      };
+
+      const DEFAULT_ADMIN_CREDS = {
+        username: "admin@cashback.com",
+        password: "admin123"
+      };
+
+      const DEFAULT_COMPANIES = [
+        {
+          companyName: "Apex Industrial Supplies",
+          mobile: "9876543210",
+          gst: "29ABCDE1234F1Z5"
+        },
+        {
+          companyName: "Sunrise Packaging Pvt Ltd",
+          mobile: "9845012345",
+          gst: "27FGHIJ5678K1Z2"
+        }
+      ];
+
+      const DEFAULT_OFFERS = [
+        { id: "offer_1", code: "IM198", amount: 2000, active: true },
+        { id: "offer_2", code: "IM289", amount: 1000, active: true }
+      ];
+
+      // Safe localStorage wrapper with in-memory fallback
+      const memoryStore = {};
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return memoryStore[key] !== undefined ? memoryStore[key] : fallback;
+        }
+      }
+
+      function writeStore(key, value) {
+        memoryStore[key] = value;
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          console.warn("localStorage write unavailable; using session memory.", err);
+        }
+      }
+
+      function initStorage() {
+        const existingSettings = readStore(STORAGE_KEYS.SETTINGS, null);
+        if (!existingSettings) {
+          writeStore(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS });
+        } else {
+          let changed = false;
+          if (existingSettings.siteName === "Cashback Rewards Portal") {
+            existingSettings.siteName = "IM Cashback";
+            changed = true;
+          }
+          if (existingSettings.footerText === "© 2026 Cashback Rewards Portal. All rights reserved.") {
+            existingSettings.footerText = "© 2026 IM Cashback. All rights reserved.";
+            changed = true;
+          }
+          if (typeof existingSettings.welcomeMessage === "string" && existingSettings.welcomeMessage.includes("OTP")) {
+            existingSettings.welcomeMessage = DEFAULT_SETTINGS.welcomeMessage;
+            changed = true;
+          }
+          if (typeof existingSettings.instructions === "string" && existingSettings.instructions.includes("OTP")) {
+            existingSettings.instructions = DEFAULT_SETTINGS.instructions;
+            changed = true;
+          }
+          if (changed) {
+            writeStore(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS, ...existingSettings });
+          }
+        }
+        if (!readStore(STORAGE_KEYS.ADMIN_CREDS, null)) {
+          writeStore(STORAGE_KEYS.ADMIN_CREDS, { ...DEFAULT_ADMIN_CREDS });
+        }
+        if (!readStore(STORAGE_KEYS.COMPANIES, null)) {
+          writeStore(STORAGE_KEYS.COMPANIES, DEFAULT_COMPANIES.map((c) => ({ ...c })));
+        }
+        if (!readStore(STORAGE_KEYS.OFFERS, null)) {
+          writeStore(STORAGE_KEYS.OFFERS, DEFAULT_OFFERS.map((o) => ({ ...o })));
+        }
+        if (!readStore(STORAGE_KEYS.REDEMPTIONS, null)) {
+          writeStore(STORAGE_KEYS.REDEMPTIONS, []);
+        }
+      }
+
+      const getSettings = () => ({ ...DEFAULT_SETTINGS, ...readStore(STORAGE_KEYS.SETTINGS, {}) });
+      const saveSettings = (s) => writeStore(STORAGE_KEYS.SETTINGS, s);
+      const getAdminCreds = () => ({ ...DEFAULT_ADMIN_CREDS, ...readStore(STORAGE_KEYS.ADMIN_CREDS, {}) });
+      const saveAdminCreds = (c) => writeStore(STORAGE_KEYS.ADMIN_CREDS, c);
+      const getCompanies = () => readStore(STORAGE_KEYS.COMPANIES, []);
+      const saveCompanies = (list) => writeStore(STORAGE_KEYS.COMPANIES, list);
+      const getOffers = () => readStore(STORAGE_KEYS.OFFERS, []);
+      const saveOffers = (list) => writeStore(STORAGE_KEYS.OFFERS, list);
+      const getRedemptions = () => readStore(STORAGE_KEYS.REDEMPTIONS, []);
+      const saveRedemptions = (list) => writeStore(STORAGE_KEYS.REDEMPTIONS, list);
+
+      /* =========================================================================
+         2. RUNTIME STATE & HELPER UTILITIES
+         ========================================================================= */
+      let verifiedCompany = null;
+      let isAdminLoggedIn = false;
+      let currentView = "customer";
+
+      const normalizeGst = (g) => String(g || "").trim().toUpperCase().replace(/\s+/g, "");
+      const normalizeMobile = (m) => {
+        const digits = String(m || "").replace(/\D/g, "");
+        if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+        if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+        return digits;
+      };
+      const normalizeName = (t) => String(t || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const normalizeCode = (c) => String(c || "").trim().toUpperCase().replace(/\s+/g, "");
+
+      // India-Ready Format Validators
+      const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
+      const INDIAN_GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+
+      function isValidIndianMobile(mobile) {
+        return INDIAN_MOBILE_REGEX.test(normalizeMobile(mobile));
+      }
+
+      function isValidGstin(gst) {
+        return INDIAN_GSTIN_REGEX.test(normalizeGst(gst));
+      }
+
+      function setFieldBorderState(inputEl, state) {
+        inputEl.classList.remove("border-slate-300", "border-emerald-500", "border-red-500", "border-amber-400");
+        if (state === "valid") inputEl.classList.add("border-emerald-500");
+        else if (state === "error") inputEl.classList.add("border-red-500");
+        else if (state === "warn") inputEl.classList.add("border-amber-400");
+        else inputEl.classList.add("border-slate-300");
+      }
+
+      function clearFieldValidation(inputEl, feedbackEl) {
+        setFieldBorderState(inputEl, "default");
+        feedbackEl.classList.add("hidden");
+        feedbackEl.textContent = "";
+      }
+
+      function validateMobileField(inputEl, feedbackEl, showEmptyError = false) {
+        const raw = inputEl.value.trim();
+        if (!raw) {
+          if (showEmptyError) {
+            setFieldBorderState(inputEl, "error");
+            feedbackEl.className = "mt-1.5 text-xs font-medium text-red-600";
+            feedbackEl.textContent = "Please enter your 10-digit mobile number.";
+            return false;
+          }
+          clearFieldValidation(inputEl, feedbackEl);
+          return false;
+        }
+
+        const clean = normalizeMobile(raw);
+        if (INDIAN_MOBILE_REGEX.test(clean)) {
+          setFieldBorderState(inputEl, "valid");
+          feedbackEl.className = "mt-1.5 text-xs font-medium text-emerald-600";
+          feedbackEl.textContent = "✓ Valid 10-digit mobile number";
+          return true;
+        }
+
+        if (clean.length < 10) {
+          setFieldBorderState(inputEl, showEmptyError ? "error" : "warn");
+          feedbackEl.className = `mt-1.5 text-xs font-medium ${showEmptyError ? "text-red-600" : "text-amber-600"}`;
+          feedbackEl.textContent = `Enter 10 digits (${clean.length}/10 entered)`;
+          return false;
+        }
+
+        setFieldBorderState(inputEl, "error");
+        feedbackEl.className = "mt-1.5 text-xs font-medium text-red-600";
+        feedbackEl.textContent =
+          clean.length > 10
+            ? `Too many digits (${clean.length}/10). Enter a valid 10-digit mobile number.`
+            : "Mobile numbers must start with 6, 7, 8, or 9.";
+        return false;
+      }
+
+      function validateGstField(inputEl, feedbackEl, showEmptyError = false) {
+        const clean = normalizeGst(inputEl.value);
+        if (inputEl.value !== clean) {
+          inputEl.value = clean;
+        }
+
+        if (!clean) {
+          if (showEmptyError) {
+            setFieldBorderState(inputEl, "error");
+            feedbackEl.className = "mt-1.5 text-xs font-medium text-red-600";
+            feedbackEl.textContent = "Please enter your 15-character GSTIN.";
+            return false;
+          }
+          clearFieldValidation(inputEl, feedbackEl);
+          return false;
+        }
+
+        if (INDIAN_GSTIN_REGEX.test(clean)) {
+          setFieldBorderState(inputEl, "valid");
+          feedbackEl.className = "mt-1.5 text-xs font-medium text-emerald-600";
+          feedbackEl.textContent = "✓ Valid 15-character GSTIN format";
+          return true;
+        }
+
+        if (clean.length < 15) {
+          setFieldBorderState(inputEl, showEmptyError ? "error" : "warn");
+          feedbackEl.className = `mt-1.5 text-xs font-medium ${showEmptyError ? "text-red-600" : "text-amber-600"}`;
+          feedbackEl.textContent = `15-character GSTIN required (${clean.length}/15 entered)`;
+          return false;
+        }
+
+        setFieldBorderState(inputEl, "error");
+        feedbackEl.className = "mt-1.5 text-xs font-medium text-red-600";
+        feedbackEl.textContent = "Invalid GSTIN format (Expected e.g. 29ABCDE1234F1Z5).";
+        return false;
+      }
+
+      function formatINR(amount) {
+        return "₹" + Number(amount || 0).toLocaleString("en-IN");
+      }
+
+      function formatDateTime(ms) {
+        if (!ms) return "—";
+        return new Date(Number(ms)).toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[m]));
+      }
+
+      function generateReferenceId() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let rand = "";
+        for (let i = 0; i < 5; i++) {
+          rand += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return `CB-${y}${m}${d}-${rand}`;
+      }
+
+      function generateShareToken() {
+        return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      }
+
+      function buildShareUrl(token) {
+        const base = window.location.href.split("#")[0];
+        return `${base}#share=${encodeURIComponent(token)}`;
+      }
+
+      // Toast notifications (replaces alert())
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        const styles = {
+          success: "bg-emerald-600 text-white",
+          error: "bg-red-600 text-white",
+          info: "bg-slate-800 text-white"
+        };
+        el.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto animate-fade-in`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      // Custom confirmation modal (replaces confirm())
+      function openConfirmModal(title, message, onConfirm) {
+        const modal = document.getElementById("confirmModal");
+        document.getElementById("confirmModalTitle").textContent = title;
+        document.getElementById("confirmModalMsg").textContent = message;
+        modal.classList.remove("hidden");
+
+        const close = () => modal.classList.add("hidden");
+        document.getElementById("confirmModalCancel").onclick = close;
+        document.getElementById("confirmModalOk").onclick = () => {
+          close();
+          onConfirm();
+        };
+      }
+
+      // Clipboard helper using document.execCommand('copy') for iframe compatibility
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast("Shareable link copied to clipboard!", "success");
+          } else {
+            showToast("Please copy the link from the box manually.", "info");
+          }
+        } catch (err) {
+          showToast("Unable to copy automatically.", "error");
+        }
+      }
+
+      function showInlineAlert(elId, message, type = "error") {
+        const el = document.getElementById(elId);
+        const palette = {
+          error: "bg-red-50 border-red-200 text-red-800",
+          info: "bg-amber-50 border-amber-200 text-amber-900",
+          success: "bg-emerald-50 border-emerald-200 text-emerald-800"
+        };
+        el.className = `mb-5 p-4 rounded-xl text-sm font-medium border ${palette[type] || palette.error}`;
+        el.textContent = message;
+        el.classList.remove("hidden");
+      }
+
+      /* =========================================================================
+         3. DYNAMIC BRANDING APPLICATION
+         ========================================================================= */
+      function applyBranding() {
+        const cfg = getSettings();
+        document.documentElement.style.setProperty("--theme-primary", cfg.primaryColor || "#2563eb");
+        document.documentElement.style.setProperty("--theme-secondary", cfg.secondaryColor || "#1e40af");
+
+        // Apply Professional Background Style
+        const bgClasses = ["bg-pro-aurora", "bg-pro-vault", "bg-pro-obsidian", "bg-pro-silk", "bg-pro-mesh", "bg-pro-clean"];
+        document.body.classList.remove(...bgClasses);
+        const bgMap = {
+          aurora: "bg-pro-aurora",
+          vault: "bg-pro-vault",
+          obsidian: "bg-pro-obsidian",
+          silk: "bg-pro-silk",
+          mesh: "bg-pro-mesh",
+          clean: "bg-pro-clean",
+          // Legacy fallbacks
+          grid: "bg-pro-vault",
+          royal: "bg-pro-silk",
+          executive: "bg-pro-obsidian"
+        };
+        document.body.classList.add(bgMap[cfg.bgStyle] || "bg-pro-aurora");
+
+        const titleSuffix =
+          currentView === "admin"
+            ? "Admin Dashboard"
+            : currentView === "adminLogin"
+            ? "Admin Login"
+            : currentView === "share"
+            ? "Cashback Certificate"
+            : "";
+        document.title = titleSuffix ? `${titleSuffix} | ${cfg.siteName}` : cfg.siteName;
+
+        // Header Logo & Name
+        document.getElementById("headerSiteName").textContent = cfg.siteName;
+        const logoImg = document.getElementById("headerLogoImg");
+        const logoFallback = document.getElementById("headerLogoFallback");
+        if (cfg.logoUrl && cfg.logoUrl.trim()) {
+          logoImg.src = cfg.logoUrl.trim();
+          logoImg.classList.remove("hidden");
+          logoFallback.classList.add("hidden");
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+
+        // Customer Portal Texts
+        document.getElementById("homeHeading").textContent = cfg.heading;
+        document.getElementById("homeWelcome").textContent = cfg.welcomeMessage;
+
+        const instrWrap = document.getElementById("homeInstructionsWrap");
+        const instrEl = document.getElementById("homeInstructions");
+        if (cfg.instructions && cfg.instructions.trim()) {
+          instrEl.textContent = cfg.instructions;
+          instrWrap.classList.remove("hidden");
+        } else {
+          instrWrap.classList.add("hidden");
+        }
+
+        // Editable Redeem Code Page (Page 2) Texts
+        document.getElementById("page2Heading").textContent = cfg.page2Heading || DEFAULT_SETTINGS.page2Heading;
+        document.getElementById("page2Message").textContent = cfg.page2Message || DEFAULT_SETTINGS.page2Message;
+        document.getElementById("page2InputLabel").textContent = cfg.page2InputLabel || DEFAULT_SETTINGS.page2InputLabel;
+        document.getElementById("inputCashbackCode").placeholder = cfg.page2InputPlaceholder || DEFAULT_SETTINGS.page2InputPlaceholder;
+        document.getElementById("redeemCodeBtn").textContent = cfg.page2BtnText || DEFAULT_SETTINGS.page2BtnText;
+
+        // Editable Reward & Certificate Headings
+        document.getElementById("resReceiptBrand").textContent = cfg.siteName;
+        document.getElementById("shareReceiptBrand").textContent = cfg.siteName;
+        document.getElementById("resSuccessHeading").textContent = cfg.successHeading;
+        document.getElementById("shareVerifiedHeading").textContent = cfg.verifiedHeading;
+        document.getElementById("shareVerifiedNote").textContent = cfg.verifiedNote;
+
+        // Footer
+        document.getElementById("footerContact").textContent = cfg.contactDetails || "";
+        document.getElementById("footerText").textContent = cfg.footerText || cfg.siteName;
+      }
+
+      /* =========================================================================
+         4. VIEW & STEP ROUTING
+         ========================================================================= */
+      function showView(viewName) {
+        currentView = viewName;
+        document.getElementById("customerView").classList.toggle("hidden", viewName !== "customer");
+        document.getElementById("shareView").classList.toggle("hidden", viewName !== "share");
+        document.getElementById("adminLoginView").classList.toggle("hidden", viewName !== "adminLogin");
+        document.getElementById("adminDashboardView").classList.toggle("hidden", viewName !== "admin");
+
+        const navPortal = document.getElementById("navPortalBtn");
+        const navAdmin = document.getElementById("navAdminBtn");
+        const navLogout = document.getElementById("navLogoutBtn");
+
+        navPortal.classList.toggle("hidden", viewName === "customer");
+        navAdmin.textContent = isAdminLoggedIn ? "Dashboard" : "Admin Login";
+        navAdmin.classList.toggle("hidden", viewName === "admin");
+        navLogout.classList.toggle("hidden", !isAdminLoggedIn);
+
+        applyBranding();
+      }
+
+      function setCustomerStep(step) {
+        document.getElementById("page1Card").classList.toggle("hidden", step !== 1);
+        document.getElementById("page2Card").classList.toggle("hidden", step !== 2);
+        document.getElementById("page3Card").classList.toggle("hidden", step !== 3);
+
+        for (let i = 1; i <= 3; i++) {
+          const ind = document.getElementById(`stepInd${i}`);
+          const badge = ind.querySelector("span");
+          if (i <= step) {
+            ind.className = "flex items-center gap-2 text-theme-primary";
+            badge.className = "w-7 h-7 rounded-full flex items-center justify-center bg-theme-primary text-white text-xs font-bold";
+          } else {
+            ind.className = "flex items-center gap-2 text-slate-400";
+            badge.className = "w-7 h-7 rounded-full flex items-center justify-center bg-slate-200 text-slate-600 text-xs font-bold";
+          }
+        }
+      }
+
+      function resetCustomerFlow() {
+        verifiedCompany = null;
+
+        document.getElementById("verifyCompanyForm").reset();
+        document.getElementById("redeemCodeForm").reset();
+
+        clearFieldValidation(document.getElementById("inputMobile"), document.getElementById("inputMobileFeedback"));
+        clearFieldValidation(document.getElementById("inputGst"), document.getElementById("inputGstFeedback"));
+
+        document.getElementById("page1Alert").classList.add("hidden");
+        document.getElementById("page2Alert").classList.add("hidden");
+        setCustomerStep(1);
+      }
+
+      function handleRoute() {
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#share=")) {
+          const token = decodeURIComponent(hash.slice(7).trim());
+          if (token) {
+            renderShareCertificate(token);
+            return;
+          }
+        }
+        showView("customer");
+      }
+
+      /* =========================================================================
+         5. CUSTOMER PORTAL: PAGE 1 (DIRECT COMPANY VERIFICATION - NO OTP)
+         ========================================================================= */
+      const customerMobileInput = document.getElementById("inputMobile");
+      const customerMobileFeedback = document.getElementById("inputMobileFeedback");
+      const customerGstInput = document.getElementById("inputGst");
+      const customerGstFeedback = document.getElementById("inputGstFeedback");
+
+      customerMobileInput.addEventListener("input", () =>
+        validateMobileField(customerMobileInput, customerMobileFeedback, false)
+      );
+      customerMobileInput.addEventListener("blur", () => {
+        if (customerMobileInput.value.trim()) {
+          validateMobileField(customerMobileInput, customerMobileFeedback, true);
+        }
+      });
+
+      customerGstInput.addEventListener("input", () =>
+        validateGstField(customerGstInput, customerGstFeedback, false)
+      );
+      customerGstInput.addEventListener("blur", () => {
+        if (customerGstInput.value.trim()) {
+          validateGstField(customerGstInput, customerGstFeedback, true);
+        }
+      });
+
+      document.getElementById("verifyCompanyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("page1Alert").classList.add("hidden");
+
+        const mobileValid = validateMobileField(customerMobileInput, customerMobileFeedback, true);
+        const gstValid = validateGstField(customerGstInput, customerGstFeedback, true);
+
+        if (!mobileValid || !gstValid) {
+          showInlineAlert(
+            "page1Alert",
+            "Please fix the highlighted Mobile Number or 15-character GSTIN format before continuing.",
+            "error"
+          );
+          if (!mobileValid) customerMobileInput.focus();
+          else customerGstInput.focus();
+          return;
+        }
+
+        const cleanName = normalizeName(document.getElementById("inputCompanyName").value);
+        const cleanMobile = normalizeMobile(customerMobileInput.value);
+        const cleanGst = normalizeGst(customerGstInput.value);
+
+        const matched = getCompanies().find(
+          (c) =>
+            normalizeName(c.companyName) === cleanName &&
+            normalizeMobile(c.mobile) === cleanMobile &&
+            normalizeGst(c.gst) === cleanGst
+        );
+
+        if (!matched) {
+          showInlineAlert(
+            "page1Alert",
+            "Verification failed: Enter The Correct Details",
+            "error"
+          );
+          return;
+        }
+
+        const existingRedemption = getRedemptions().find((r) => normalizeGst(r.gst) === cleanGst);
+        if (existingRedemption) {
+          showInlineAlert(
+            "page1Alert",
+            `This company (GST: ${cleanGst}) has already redeemed its cashback offer (Reference ID: ${existingRedemption.referenceId}).`,
+            "info"
+          );
+          return;
+        }
+
+        verifiedCompany = matched;
+        document.getElementById("page2Alert").classList.add("hidden");
+        document.getElementById("inputCashbackCode").value = "";
+        setCustomerStep(2);
+        document.getElementById("inputCashbackCode").focus();
+      });
+
+      /* =========================================================================
+         6. CUSTOMER PORTAL: PAGE 2 (CASHBACK CODE REDEMPTION)
+         ========================================================================= */
+      document.getElementById("redeemCodeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById("page2Alert");
+        alertEl.classList.add("hidden");
+
+        if (!verifiedCompany) {
+          resetCustomerFlow();
+          return;
+        }
+
+        const enteredCode = normalizeCode(document.getElementById("inputCashbackCode").value);
+        const offer = getOffers().find((o) => normalizeCode(o.code) === enteredCode && o.active === true);
+
+        if (!offer) {
+          alertEl.textContent = "Invalid or inactive cashback code. Please check your code and try again.";
+          alertEl.classList.remove("hidden");
+          return;
+        }
+
+        // Prevent duplicate claims per GST
+        const redemptions = getRedemptions();
+        const gstKey = normalizeGst(verifiedCompany.gst);
+        if (redemptions.some((r) => normalizeGst(r.gst) === gstKey)) {
+          alertEl.textContent = "This company has already redeemed a cashback offer.";
+          alertEl.classList.remove("hidden");
+          return;
+        }
+
+        const cfg = getSettings();
+        const nowMs = Date.now();
+        const expiryHours = Math.max(1, Number(cfg.linkExpiryHours) || 24);
+        const expiresMs = nowMs + expiryHours * 60 * 60 * 1000;
+        const referenceId = generateReferenceId();
+        const shareToken = generateShareToken();
+
+        const record = {
+          companyName: verifiedCompany.companyName,
+          mobile: verifiedCompany.mobile,
+          gst: gstKey,
+          code: offer.code,
+          amount: Number(offer.amount),
+          referenceId,
+          redeemedAt: nowMs,
+          shareToken,
+          expiresAt: expiresMs
+        };
+
+        redemptions.unshift(record);
+        saveRedemptions(redemptions);
+
+        // Populate Page 3 Success Screen
+        const amountStr = formatINR(record.amount);
+
+        document.getElementById("resReceiptBrand").textContent = cfg.siteName;
+        document.getElementById("resSuccessHeading").textContent = cfg.successHeading;
+        document.getElementById("resAmountHero").textContent = amountStr;
+        document.getElementById("resCompanyHero").textContent = record.companyName;
+        document.getElementById("resCompanyName").textContent = record.companyName;
+        document.getElementById("resGstNumber").textContent = record.gst;
+        document.getElementById("resMobileNumber").textContent = record.mobile;
+        document.getElementById("resAmountDetail").textContent = amountStr;
+        document.getElementById("resReferenceId").textContent = record.referenceId;
+        document.getElementById("resCodeUsed").textContent = record.code;
+        document.getElementById("resRedemptionDate").textContent = formatDateTime(record.redeemedAt);
+        document.getElementById("resLinkExpiry").textContent = formatDateTime(record.expiresAt);
+
+        setCustomerStep(3);
+        showToast("Cashback redeemed successfully!", "success");
+      });
+
+      document.getElementById("verifyAnotherBtn").addEventListener("click", resetCustomerFlow);
+
+      /* =========================================================================
+         7. SHAREABLE CERTIFICATE VIEW (#share=<token>)
+         ========================================================================= */
+      function renderShareCertificate(token) {
+        showView("share");
+        const cfg = getSettings();
+        const errorCard = document.getElementById("shareErrorCard");
+        const validCard = document.getElementById("shareValidCard");
+        errorCard.classList.add("hidden");
+        validCard.classList.add("hidden");
+
+        const record = getRedemptions().find((r) => r.shareToken === token);
+        if (!record) {
+          document.getElementById("shareErrorTitle").textContent = "Invalid Share Link";
+          document.getElementById("shareErrorMsg").textContent = "This cashback certificate link is invalid or could not be found.";
+          document.getElementById("shareErrorTimes").classList.add("hidden");
+          errorCard.classList.remove("hidden");
+          return;
+        }
+
+        if (Date.now() > Number(record.expiresAt)) {
+          document.getElementById("shareErrorTitle").textContent = "Shareable Link Expired";
+          document.getElementById("shareErrorMsg").textContent = "This cashback certificate link has expired and is no longer available.";
+          const timesBox = document.getElementById("shareErrorTimes");
+          timesBox.innerHTML = `
+            <div><strong>Link Created On:</strong> ${formatDateTime(record.redeemedAt)}</div>
+            <div><strong>Link Expired On:</strong> ${formatDateTime(record.expiresAt)}</div>
+          `;
+          timesBox.classList.remove("hidden");
+          errorCard.classList.remove("hidden");
+          return;
+        }
+
+        document.getElementById("shareReceiptBrand").textContent = cfg.siteName;
+        document.getElementById("shareVerifiedHeading").textContent = cfg.verifiedHeading;
+        document.getElementById("shareVerifiedNote").textContent = cfg.verifiedNote;
+        document.getElementById("shareAmountHero").textContent = formatINR(record.amount);
+        document.getElementById("shareCompanyHero").textContent = record.companyName;
+        document.getElementById("shareCompany").textContent = record.companyName;
+        document.getElementById("shareRefId").textContent = record.referenceId;
+        document.getElementById("shareCreatedOn").textContent = formatDateTime(record.redeemedAt);
+        document.getElementById("shareExpiresOn").textContent = formatDateTime(record.expiresAt);
+        document.getElementById("printShareCertBtn").onclick = () => window.print();
+        validCard.classList.remove("hidden");
+      }
+
+      /* =========================================================================
+         8. NAVIGATION & ADMIN AUTHENTICATION
+         ========================================================================= */
+      function navigateToPortal(e) {
+        if (e) e.preventDefault();
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        resetCustomerFlow();
+        showView("customer");
+      }
+
+      document.getElementById("brandHomeLink").addEventListener("click", navigateToPortal);
+      document.getElementById("navPortalBtn").addEventListener("click", navigateToPortal);
+      document.getElementById("shareReturnBtn").addEventListener("click", navigateToPortal);
+
+      document.getElementById("navAdminBtn").addEventListener("click", () => {
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        if (isAdminLoggedIn) {
+          showView("admin");
+          refreshAdminDashboard();
+        } else {
+          document.getElementById("adminLoginForm").reset();
+          document.getElementById("adminLoginAlert").classList.add("hidden");
+          showView("adminLogin");
+        }
+      });
+
+      document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById("adminLoginAlert");
+        alertEl.classList.add("hidden");
+
+        const enteredUser = document.getElementById("adminLoginUsername").value.trim();
+        const enteredPass = document.getElementById("adminLoginPassword").value;
+        const creds = getAdminCreds();
+
+        if (enteredUser === creds.username && enteredPass === creds.password) {
+          isAdminLoggedIn = true;
+          document.getElementById("adminLoginForm").reset();
+          showView("admin");
+          refreshAdminDashboard();
+          showToast("Signed in to Admin Dashboard.", "success");
+        } else {
+          alertEl.textContent = "Invalid username or password.";
+          alertEl.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("navLogoutBtn").addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        navigateToPortal();
+        showToast("Signed out of Admin Dashboard.", "info");
+      });
+
+      // 5-Tab Switching
+      function activateAdminTab(tabId) {
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          const isActive = b.dataset.tab === tabId;
+          b.classList.toggle("tab-btn-active", isActive);
+          b.classList.toggle("text-slate-600", !isActive);
+          b.classList.toggle("hover:bg-slate-100", !isActive);
+        });
+        document.querySelectorAll(".admin-tab-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== tabId);
+        });
+      }
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => activateAdminTab(btn.dataset.tab));
+      });
+
+      function refreshAdminDashboard() {
+        renderAdminStats();
+        populateSettingsForm();
+        renderAdminCompanies();
+        renderAdminOffers();
+        renderAdminRedemptions();
+      }
+
+      /* =========================================================================
+         9. ADMIN TAB 1: DASHBOARD STATS
+         ========================================================================= */
+      function renderAdminStats() {
+        const companies = getCompanies();
+        const offers = getOffers();
+        const redemptions = getRedemptions();
+        const now = Date.now();
+
+        document.getElementById("statTotalCompanies").textContent = companies.length;
+        document.getElementById("statTotalRedemptions").textContent = redemptions.length;
+        document.getElementById("statTotalPaid").textContent = formatINR(
+          redemptions.reduce((sum, r) => sum + Number(r.amount || 0), 0)
+        );
+        document.getElementById("statActiveOffers").textContent = offers.filter((o) => o.active).length;
+        document.getElementById("statExpiredLinks").textContent = redemptions.filter((r) => Number(r.expiresAt) < now).length;
+
+        const recentEl = document.getElementById("statsRecentList");
+        if (!redemptions.length) {
+          recentEl.innerHTML = `<p class="text-slate-400">No cashback redemptions recorded yet.</p>`;
+        } else {
+          recentEl.innerHTML = redemptions
+            .slice(0, 5)
+            .map(
+              (r) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 gap-3">
+                  <div>
+                    <div class="font-semibold text-slate-900">${escapeHtml(r.companyName)}</div>
+                    <div class="text-xs text-slate-500 font-mono">${escapeHtml(r.referenceId)} • ${formatDateTime(r.redeemedAt)}</div>
+                  </div>
+                  <div class="font-extrabold text-emerald-700 shrink-0">${formatINR(r.amount)}</div>
+                </div>
+              `
+            )
+            .join("");
+        }
+      }
+
+      /* =========================================================================
+         10. ADMIN TAB 2: WEBSITE SETTINGS & CHANGE ADMIN CREDENTIALS
+         ========================================================================= */
+      function populateSettingsForm() {
+        const s = getSettings();
+        const creds = getAdminCreds();
+
+        document.getElementById("setSiteName").value = s.siteName || "";
+        document.getElementById("setExpiryHours").value = s.linkExpiryHours || 24;
+        document.getElementById("setLogoUrl").value = s.logoUrl || "";
+        document.getElementById("setPrimaryColor").value = s.primaryColor || "#2563eb";
+        document.getElementById("setPrimaryHex").value = s.primaryColor || "#2563eb";
+        document.getElementById("setSecondaryColor").value = s.secondaryColor || "#1e40af";
+        document.getElementById("setSecondaryHex").value = s.secondaryColor || "#1e40af";
+        document.getElementById("setBgStyle").value = s.bgStyle || "aurora";
+        document.getElementById("setHeading").value = s.heading || "";
+        document.getElementById("setWelcome").value = s.welcomeMessage || "";
+        document.getElementById("setInstructions").value = s.instructions || "";
+        document.getElementById("setPage2Heading").value = s.page2Heading || DEFAULT_SETTINGS.page2Heading;
+        document.getElementById("setPage2Message").value = s.page2Message || DEFAULT_SETTINGS.page2Message;
+        document.getElementById("setPage2InputLabel").value = s.page2InputLabel || DEFAULT_SETTINGS.page2InputLabel;
+        document.getElementById("setPage2InputPlaceholder").value = s.page2InputPlaceholder || DEFAULT_SETTINGS.page2InputPlaceholder;
+        document.getElementById("setPage2BtnText").value = s.page2BtnText || DEFAULT_SETTINGS.page2BtnText;
+        document.getElementById("setSuccessHeading").value = s.successHeading || "";
+        document.getElementById("setVerifiedHeading").value = s.verifiedHeading || "";
+        document.getElementById("setVerifiedNote").value = s.verifiedNote || "";
+        document.getElementById("setContact").value = s.contactDetails || "";
+        document.getElementById("setFooter").value = s.footerText || "";
+        document.getElementById("credNewUsername").value = creds.username || "";
+      }
+
+      // Sync color pickers and hex inputs
+      document.getElementById("setPrimaryColor").addEventListener("input", (e) => {
+        document.getElementById("setPrimaryHex").value = e.target.value;
+      });
+      document.getElementById("setPrimaryHex").addEventListener("input", (e) => {
+        if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+          document.getElementById("setPrimaryColor").value = e.target.value;
+        }
+      });
+      document.getElementById("setSecondaryColor").addEventListener("input", (e) => {
+        document.getElementById("setSecondaryHex").value = e.target.value;
+      });
+      document.getElementById("setSecondaryHex").addEventListener("input", (e) => {
+        if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+          document.getElementById("setSecondaryColor").value = e.target.value;
+        }
+      });
+
+      // Logo Upload via FileReader DataURL
+      document.getElementById("setLogoFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById("setLogoUrl").value = reader.result;
+          showToast("Logo loaded. Click Save Website Settings to apply.", "info");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("clearLogoBtn").addEventListener("click", () => {
+        document.getElementById("setLogoUrl").value = "";
+        document.getElementById("setLogoFile").value = "";
+      });
+
+      document.getElementById("settingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        saveSettings({
+          siteName: document.getElementById("setSiteName").value.trim() || DEFAULT_SETTINGS.siteName,
+          linkExpiryHours: Math.max(1, Number(document.getElementById("setExpiryHours").value) || 24),
+          logoUrl: document.getElementById("setLogoUrl").value.trim(),
+          primaryColor: document.getElementById("setPrimaryColor").value,
+          secondaryColor: document.getElementById("setSecondaryColor").value,
+          bgStyle: document.getElementById("setBgStyle").value || "aurora",
+          heading: document.getElementById("setHeading").value.trim(),
+          welcomeMessage: document.getElementById("setWelcome").value.trim(),
+          instructions: document.getElementById("setInstructions").value.trim(),
+          page2Heading: document.getElementById("setPage2Heading").value.trim() || DEFAULT_SETTINGS.page2Heading,
+          page2Message: document.getElementById("setPage2Message").value.trim(),
+          page2InputLabel: document.getElementById("setPage2InputLabel").value.trim() || DEFAULT_SETTINGS.page2InputLabel,
+          page2InputPlaceholder: document.getElementById("setPage2InputPlaceholder").value.trim() || DEFAULT_SETTINGS.page2InputPlaceholder,
+          page2BtnText: document.getElementById("setPage2BtnText").value.trim() || DEFAULT_SETTINGS.page2BtnText,
+          successHeading: document.getElementById("setSuccessHeading").value.trim(),
+          verifiedHeading: document.getElementById("setVerifiedHeading").value.trim(),
+          verifiedNote: document.getElementById("setVerifiedNote").value.trim(),
+          contactDetails: document.getElementById("setContact").value.trim(),
+          footerText: document.getElementById("setFooter").value.trim()
+        });
+        applyBranding();
+        renderAdminStats();
+        showToast("Website settings saved and applied live!", "success");
+      });
+
+      // Change Admin Username & Password
+      document.getElementById("changeCredsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const creds = getAdminCreds();
+        const currentPass = document.getElementById("credCurrentPass").value;
+        const newUsername = document.getElementById("credNewUsername").value.trim();
+        const newPass = document.getElementById("credNewPass").value;
+        const confirmPass = document.getElementById("credConfirmPass").value;
+
+        if (currentPass !== creds.password) {
+          showInlineAlert("credsAlert", "Current password is incorrect.", "error");
+          return;
+        }
+        if (newPass.length < 4) {
+          showInlineAlert("credsAlert", "New password must be at least 4 characters long.", "error");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showInlineAlert("credsAlert", "New password and Confirm Password do not match.", "error");
+          return;
+        }
+
+        saveAdminCreds({ username: newUsername, password: newPass });
+        document.getElementById("credCurrentPass").value = "";
+        document.getElementById("credNewPass").value = "";
+        document.getElementById("credConfirmPass").value = "";
+        showInlineAlert("credsAlert", "Admin username and password updated successfully!", "success");
+        showToast("Admin credentials updated!", "success");
+      });
+
+      /* =========================================================================
+         11. ADMIN TAB 3: COMPANIES MANAGEMENT
+         ========================================================================= */
+      function renderAdminCompanies() {
+        const q = (document.getElementById("companySearchInput").value || "").toLowerCase().trim();
+        const filtered = getCompanies().filter((c) => {
+          if (!q) return true;
+          return (
+            (c.companyName || "").toLowerCase().includes(q) ||
+            (c.mobile || "").includes(q) ||
+            (c.gst || "").toLowerCase().includes(q)
+          );
+        });
+
+        const tbody = document.getElementById("companiesTableBody");
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No matching company records found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (c) => `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(c.companyName)}</td>
+                <td class="py-3 px-4 text-slate-600">${escapeHtml(c.mobile)}</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-700">${escapeHtml(c.gst)}</td>
+                <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                  <button type="button" class="edit-comp-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700" data-gst="${escapeHtml(c.gst)}">Edit</button>
+                  <button type="button" class="del-comp-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700" data-gst="${escapeHtml(c.gst)}">Delete</button>
+                </td>
+              </tr>
+            `
+          )
+          .join("");
+
+        tbody.querySelectorAll(".edit-comp-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const c = getCompanies().find((x) => normalizeGst(x.gst) === normalizeGst(btn.dataset.gst));
+            if (!c) return;
+            document.getElementById("editCompanyOrigGst").value = c.gst;
+            document.getElementById("compNameInput").value = c.companyName;
+            document.getElementById("compMobileInput").value = c.mobile;
+            document.getElementById("compGstInput").value = c.gst;
+            document.getElementById("companyFormTitle").textContent = "Edit Approved Company";
+            document.getElementById("cancelCompanyEditBtn").classList.remove("hidden");
+          };
+        });
+
+        tbody.querySelectorAll(".del-comp-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const targetGst = btn.dataset.gst;
+            openConfirmModal(
+              "Delete Company",
+              `Are you sure you want to delete company record with GST ${targetGst}?`,
+              () => {
+                saveCompanies(getCompanies().filter((x) => normalizeGst(x.gst) !== normalizeGst(targetGst)));
+                refreshAdminDashboard();
+                showToast("Company record deleted.", "info");
+              }
+            );
+          };
+        });
+      }
+
+      function resetCompanyForm() {
+        document.getElementById("companyForm").reset();
+        document.getElementById("editCompanyOrigGst").value = "";
+        clearFieldValidation(document.getElementById("compMobileInput"), document.getElementById("compMobileFeedback"));
+        clearFieldValidation(document.getElementById("compGstInput"), document.getElementById("compGstFeedback"));
+        document.getElementById("companyFormTitle").textContent = "Add Approved Company";
+        document.getElementById("cancelCompanyEditBtn").classList.add("hidden");
+      }
+
+      const adminMobileInput = document.getElementById("compMobileInput");
+      const adminMobileFeedback = document.getElementById("compMobileFeedback");
+      const adminGstInput = document.getElementById("compGstInput");
+      const adminGstFeedback = document.getElementById("compGstFeedback");
+
+      adminMobileInput.addEventListener("input", () =>
+        validateMobileField(adminMobileInput, adminMobileFeedback, false)
+      );
+      adminGstInput.addEventListener("input", () =>
+        validateGstField(adminGstInput, adminGstFeedback, false)
+      );
+
+      document.getElementById("cancelCompanyEditBtn").addEventListener("click", resetCompanyForm);
+      document.getElementById("companySearchInput").addEventListener("input", renderAdminCompanies);
+
+      document.getElementById("companyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const mobileValid = validateMobileField(adminMobileInput, adminMobileFeedback, true);
+        const gstValid = validateGstField(adminGstInput, adminGstFeedback, true);
+        if (!mobileValid || !gstValid) {
+          showToast("Please enter a valid 10-digit mobile number and 15-character GSTIN.", "error");
+          return;
+        }
+
+        const origGst = normalizeGst(document.getElementById("editCompanyOrigGst").value);
+        const companyName = document.getElementById("compNameInput").value.trim();
+        const mobile = normalizeMobile(adminMobileInput.value);
+        const gst = normalizeGst(adminGstInput.value);
+
+        if (!companyName || !mobile || !gst) return;
+
+        const list = getCompanies().filter(
+          (c) => normalizeGst(c.gst) !== gst && (!origGst || normalizeGst(c.gst) !== origGst)
+        );
+        list.unshift({ companyName, mobile, gst });
+        saveCompanies(list);
+        resetCompanyForm();
+        refreshAdminDashboard();
+        showToast("Company record saved!", "success");
+      });
+
+      document.getElementById("uploadCsvBtn").addEventListener("click", async () => {
+        const fileInput = document.getElementById("csvUploadInput");
+        const file = fileInput.files[0];
+        if (!file) {
+          showToast("Please select a CSV file first.", "error");
+          return;
+        }
+
+        try {
+          const text = await file.text();
+          const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const map = new Map(getCompanies().map((c) => [normalizeGst(c.gst), c]));
+          let imported = 0;
+
+          lines.forEach((line, idx) => {
+            const cols = line.split(",").map((v) => v.replace(/^"|"$/g, "").trim());
+            if (cols.length < 3) return;
+            if (idx === 0 && cols[2].toLowerCase().includes("gst")) return;
+            const gst = normalizeGst(cols[2]);
+            if (cols[0] && cols[1] && gst) {
+              map.set(gst, { companyName: cols[0], mobile: cols[1], gst });
+              imported += 1;
+            }
+          });
+
+          if (!imported) {
+            showToast("No valid rows found. Use: Company Name,Mobile,GST", "error");
+            return;
+          }
+
+          saveCompanies(Array.from(map.values()));
+          fileInput.value = "";
+          refreshAdminDashboard();
+          showToast(`Imported ${imported} company record(s)!`, "success");
+        } catch (err) {
+          showToast("Failed to read CSV file.", "error");
+        }
+      });
+
+      document.getElementById("sampleCsvBtn").addEventListener("click", () => {
+        const sample = [
+          "Company Name,Mobile,GST",
+          "Metro Logistics Ltd,9811223344,07KLMNO9012P1Z8",
+          "Vertex Hardware Co,9822334455,29PQRST3456U1Z4"
+        ].join("\n");
+        downloadCsv(sample, "sample-companies.csv");
+      });
+
+      /* =========================================================================
+         12. ADMIN TAB 4: CASHBACK OFFERS MANAGEMENT
+         ========================================================================= */
+      function renderAdminOffers() {
+        const offers = getOffers();
+        const tbody = document.getElementById("offersTableBody");
+        if (!offers.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No cashback offers configured yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = offers
+          .map(
+            (o) => `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHtml(o.code)}</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">${formatINR(o.amount)}</td>
+                <td class="py-3 px-4">
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                    o.active ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
+                  }">
+                    ${o.active ? "Active" : "Inactive"}
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                  <button type="button" class="edit-offer-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700" data-id="${escapeHtml(o.id)}">Edit</button>
+                  <button type="button" class="toggle-offer-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700" data-id="${escapeHtml(o.id)}">${o.active ? "Deactivate" : "Activate"}</button>
+                  <button type="button" class="del-offer-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700" data-id="${escapeHtml(o.id)}">Delete</button>
+                </td>
+              </tr>
+            `
+          )
+          .join("");
+
+        tbody.querySelectorAll(".edit-offer-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const o = getOffers().find((x) => x.id === btn.dataset.id);
+            if (!o) return;
+            document.getElementById("editOfferId").value = o.id;
+            document.getElementById("offerCodeInput").value = o.code;
+            document.getElementById("offerAmountInput").value = o.amount;
+            document.getElementById("offerStatusInput").value = String(o.active);
+            document.getElementById("offerFormTitle").textContent = "Edit Cashback Offer";
+            document.getElementById("cancelOfferEditBtn").classList.remove("hidden");
+          };
+        });
+
+        tbody.querySelectorAll(".toggle-offer-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const list = getOffers().map((o) =>
+              o.id === btn.dataset.id ? { ...o, active: !o.active } : o
+            );
+            saveOffers(list);
+            refreshAdminDashboard();
+            showToast("Offer status updated.", "info");
+          };
+        });
+
+        tbody.querySelectorAll(".del-offer-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const o = getOffers().find((x) => x.id === btn.dataset.id);
+            if (!o) return;
+            openConfirmModal(
+              "Delete Cashback Offer",
+              `Are you sure you want to delete offer code "${o.code}" (${formatINR(o.amount)})?`,
+              () => {
+                saveOffers(getOffers().filter((x) => x.id !== o.id));
+                refreshAdminDashboard();
+                showToast(`Offer ${o.code} deleted.`, "info");
+              }
+            );
+          };
+        });
+      }
+
+      function resetOfferForm() {
+        document.getElementById("offerForm").reset();
+        document.getElementById("editOfferId").value = "";
+        document.getElementById("offerFormTitle").textContent = "Create Cashback Offer";
+        document.getElementById("cancelOfferEditBtn").classList.add("hidden");
+      }
+
+      document.getElementById("cancelOfferEditBtn").addEventListener("click", resetOfferForm);
+
+      document.getElementById("offerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editOfferId").value;
+        const code = normalizeCode(document.getElementById("offerCodeInput").value);
+        const amount = Number(document.getElementById("offerAmountInput").value);
+        const active = document.getElementById("offerStatusInput").value === "true";
+
+        if (!code || amount <= 0) return;
+
+        let list = getOffers();
+        const duplicate = list.find((o) => normalizeCode(o.code) === code && o.id !== id);
+        if (duplicate) {
+          showToast(`Offer code "${code}" already exists.`, "error");
+          return;
+        }
+
+        if (id) {
+          list = list.map((o) => (o.id === id ? { ...o, code, amount, active } : o));
+        } else {
+          list.push({ id: "offer_" + Date.now(), code, amount, active });
+        }
+
+        saveOffers(list);
+        resetOfferForm();
+        refreshAdminDashboard();
+        showToast(`Offer "${code}" saved!`, "success");
+      });
+
+      /* =========================================================================
+         13. ADMIN TAB 5: REDEMPTIONS & CSV EXPORT
+         ========================================================================= */
+      function renderAdminRedemptions() {
+        const redemptions = getRedemptions();
+        const tbody = document.getElementById("redemptionsTableBody");
+        const now = Date.now();
+
+        if (!redemptions.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No cashback redemptions recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = redemptions
+          .map((r) => {
+            const expired = Number(r.expiresAt) < now;
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-3 font-semibold text-slate-900">${escapeHtml(r.companyName)}</td>
+                <td class="py-3 px-3 font-mono text-xs text-slate-600">${escapeHtml(r.gst)}</td>
+                <td class="py-3 px-3 font-mono text-xs font-bold text-slate-800">${escapeHtml(r.code)}</td>
+                <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(r.amount)}</td>
+                <td class="py-3 px-3 font-mono text-xs text-slate-700">${escapeHtml(r.referenceId)}</td>
+                <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${formatDateTime(r.redeemedAt)}</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${
+                    expired ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"
+                  }">
+                    ${expired ? "Expired" : "Active"}
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function downloadCsv(content, filename) {
+        const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const redemptions = getRedemptions();
+        if (!redemptions.length) {
+          showToast("No redemption records to export.", "info");
+          return;
+        }
+
+        const now = Date.now();
+        const headers = [
+          "Company Name",
+          "GST Number",
+          "Mobile",
+          "Cashback Code",
+          "Cashback Amount (INR)",
+          "Reference ID",
+          "Redemption Date",
+          "Share Link Status"
+        ];
+        const rows = redemptions.map((r) => [
+          r.companyName,
+          r.gst,
+          r.mobile || "",
+          r.code,
+          r.amount,
+          r.referenceId,
+          formatDateTime(r.redeemedAt),
+          Number(r.expiresAt) < now ? "Expired" : "Active"
+        ]);
+
+        const csv = [headers, ...rows]
+          .map((row) => row.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        downloadCsv(csv, `cashback-redemptions-${new Date().toISOString().slice(0, 10)}.csv`);
+        showToast("CSV report downloaded!", "success");
+      });
+
+      /* =========================================================================
+         14. BOOTSTRAP APPLICATION
+         ========================================================================= */
+      initStorage();
+      applyBranding();
+      handleRoute();
+      window.addEventListener("hashchange", handleRoute);
+    })();
+  </script>
+</body>
+</html>
