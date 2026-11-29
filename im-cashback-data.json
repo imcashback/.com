@@ -12,7 +12,7 @@
     "plans": [
       "MDC Monthly",
       "MDC Yearly",
-      "Trustseal"
+      "Trustseal Yearly"
     ],
     "howItWorks": [
       "Enter your registered 10-digit mobile number to verify your eligibility.",
@@ -64,5 +64,5 @@
     }
   ],
   "redemptions": [],
-  "updatedAt": 1795962927450
+  "updatedAt": 1795981763929
 }
