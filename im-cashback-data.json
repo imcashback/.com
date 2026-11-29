@@ -1,0 +1,68 @@
+{
+  "settings": {
+    "brandName": "IM Cashback",
+    "primaryColor": "#2e3192",
+    "secondaryColor": "#00a699",
+    "bgStyle": "indiamart",
+    "logoDataUrl": "",
+    "page1Heading": "Verify Your Registered Mobile Number",
+    "page1Subheading": "Enter your registered 10-digit mobile number to check eligibility, choose your subscription plan, and claim your assured cashback.",
+    "page2Heading": "Select Your Plan & Enter Cashback Code",
+    "page2PlanQuestion": "Which subscription plan would you like to choose?",
+    "plans": [
+      "MDC Monthly",
+      "MDC Yearly",
+      "Trustseal"
+    ],
+    "howItWorks": [
+      "Enter your registered 10-digit mobile number to verify your eligibility.",
+      "Choose your preferred subscription plan and enter your cashback offer code.",
+      "Receive your confirmed cashback receipt along with a unique Reference ID.",
+      "Proceed to the payment page and complete your subscription to receive your cashback within 24 hours."
+    ],
+    "contactDetails": "Support: support@imcashback.com | +91 98765 43210",
+    "footerText": "© 2026 IM Cashback. All rights reserved."
+  },
+  "creds": {
+    "username": "admin@cashback.com",
+    "password": "admin123"
+  },
+  "companies": [
+    {
+      "id": "comp_1",
+      "mobile": "9876543210"
+    },
+    {
+      "id": "comp_2",
+      "mobile": "9820112233"
+    },
+    {
+      "id": "comp_3",
+      "mobile": "9845012345"
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer_1",
+      "code": "IM289",
+      "active": true,
+      "planAmounts": {
+        "MDC Monthly": 500,
+        "MDC Yearly": 1000,
+        "Trustseal": 2000
+      }
+    },
+    {
+      "id": "offer_2",
+      "code": "IM198",
+      "active": true,
+      "planAmounts": {
+        "MDC Monthly": 400,
+        "MDC Yearly": 800,
+        "Trustseal": 1500
+      }
+    }
+  ],
+  "redemptions": [],
+  "updatedAt": 1795962927450
+}
