@@ -578,17 +578,22 @@
 
         <!-- Option 1: Direct GitHub Auto-Publish -->
         <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Option 1 — Direct GitHub Auto-Publish</p>
-            <p class="text-xs text-slate-300 mt-0.5">Automatically commits your Admin changes to <code class="font-mono text-white">im-cashback-data.json</code> in your GitHub repo so your live site loads the latest changes automatically.</p>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Option 1 — Direct GitHub Auto-Publish</p>
+              <p class="text-xs text-slate-300 mt-0.5">Automatically commits your Admin changes to <code class="font-mono text-white">im-cashback-data.json</code> in your GitHub repository so your live site loads the latest changes automatically.</p>
+            </div>
+            <button id="autoDetectGithubRepoBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/15 hover:bg-white/25 text-emerald-200 border border-emerald-400/30 transition shrink-0">
+              Auto-Detect Repo from Token
+            </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label for="setGhRepo" class="block text-[11px] font-bold text-slate-300 mb-1">GitHub Repo (username/repo)</label>
-              <input type="text" id="setGhRepo" placeholder="yourname/im-cashback" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
+              <label for="setGhRepo" class="block text-[11px] font-bold text-slate-300 mb-1">GitHub Repo (username/repo-name)</label>
+              <input type="text" id="setGhRepo" placeholder="username/my-repo" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
             </div>
             <div>
-              <label for="setGhBranch" class="block text-[11px] font-bold text-slate-300 mb-1">Branch</label>
+              <label for="setGhBranch" class="block text-[11px] font-bold text-slate-300 mb-1">Branch (auto-detected if blank)</label>
               <input type="text" id="setGhBranch" value="main" placeholder="main" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
             </div>
             <div>
@@ -596,8 +601,9 @@
               <input type="password" id="setGhToken" placeholder="github_pat_... or ghp_..." class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
             </div>
           </div>
+          <div id="ghSyncFeedback" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-[11px] text-slate-400">Token needs <strong>Contents: Read &amp; Write</strong> permission on your repository.</p>
+            <p class="text-[11px] text-slate-400">Enter <strong>username/repo-name</strong> (not just username) and a token with <strong>Contents: Read &amp; Write</strong> permission, or click <strong>Auto-Detect Repo</strong>.</p>
             <button id="connectGithubSyncBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-slate-950 transition">
               Connect &amp; Auto-Publish Now
             </button>
@@ -993,11 +999,6 @@
       if (merged.page1Subheading === "Enter your registered 10-digit mobile number to check eligibility, select your subscription plan, and claim your assured cashback.") {
         merged.page1Subheading = DEFAULT_SETTINGS.page1Subheading;
       }
-      merged.howItWorks = merged.howItWorks.map((step) =>
-        step === "Select the subscription plan you plan to subscribe to and enter your cashback offer code."
-          ? DEFAULT_SETTINGS.howItWorks[1]
-          : step
-      );
       return merged;
     }
 
@@ -1012,12 +1013,13 @@
       if (Array.isArray(stored)) return stored;
       const embedded = getEmbeddedState().companies;
       if (Array.isArray(embedded)) return embedded;
-      return DEFAULT_COMPANIES;
+      return [...DEFAULT_COMPANIES];
     }
-    function saveCompanies(val) {
-      writeStore(STORAGE_KEYS.companies, val);
+
+    function saveCompanies(list) {
+      writeStore(STORAGE_KEYS.companies, Array.isArray(list) ? list : []);
       writeStore(STORAGE_KEYS.updatedAt, Date.now());
-      return triggerAutoSync();
+      return triggerAutoSync(true);
     }
 
     function getOffers() {
@@ -1025,12 +1027,13 @@
       if (Array.isArray(stored)) return stored;
       const embedded = getEmbeddedState().offers;
       if (Array.isArray(embedded)) return embedded;
-      return DEFAULT_OFFERS;
+      return [...DEFAULT_OFFERS];
     }
-    function saveOffers(val) {
-      writeStore(STORAGE_KEYS.offers, val);
+
+    function saveOffers(list) {
+      writeStore(STORAGE_KEYS.offers, Array.isArray(list) ? list : []);
       writeStore(STORAGE_KEYS.updatedAt, Date.now());
-      return triggerAutoSync();
+      return triggerAutoSync(true);
     }
 
     function getRedemptions() {
@@ -1040,21 +1043,53 @@
       if (Array.isArray(embedded)) return embedded;
       return [];
     }
-    function saveRedemptions(val) {
-      writeStore(STORAGE_KEYS.redemptions, val);
+
+    function saveRedemptions(list) {
+      writeStore(STORAGE_KEYS.redemptions, Array.isArray(list) ? list : []);
       writeStore(STORAGE_KEYS.updatedAt, Date.now());
-      return triggerAutoSync();
+      return triggerAutoSync(true);
     }
 
     function getCloudSyncUrl() {
       const stored = readStore(STORAGE_KEYS.cloudSyncUrl, null);
-      if (typeof stored === "string" && stored.trim()) return stored.trim();
-      const embedded = getEmbeddedState().cloudSyncUrl;
-      return typeof embedded === "string" ? embedded.trim() : "";
+      if (typeof stored === "string" && stored.trim()) return stored.trim().replace(/\/+$/, "");
+      const embeddedUrl = getEmbeddedState().cloudSyncUrl;
+      return typeof embeddedUrl === "string" ? embeddedUrl.trim().replace(/\/+$/, "") : "";
     }
+
     function saveCloudSyncUrl(url) {
-      const clean = String(url || "").trim().replace(/\/+$/, "");
-      writeStore(STORAGE_KEYS.cloudSyncUrl, clean);
+      writeStore(STORAGE_KEYS.cloudSyncUrl, String(url || "").trim().replace(/\/+$/, ""));
+    }
+
+    function buildFullStatePayload() {
+      return {
+        settings: getSettings(),
+        creds: getAdminCreds(),
+        companies: getCompanies(),
+        offers: getOffers(),
+        redemptions: getRedemptions(),
+        updatedAt: Number(readStore(STORAGE_KEYS.updatedAt, Date.now())) || Date.now()
+      };
+    }
+
+    function normalizeGithubRepoInput(raw) {
+      let val = String(raw || "").trim();
+      if (!val) return "";
+      // Handle GitHub Pages URLs like https://username.github.io/repo-name or https://username.github.io
+      const pagesMatch = val.match(/^https?:\/\/([^/.]+)\.github\.io(?:\/([^/?#]+))?/i);
+      if (pagesMatch) {
+        const user = pagesMatch[1];
+        const repoPart = pagesMatch[2];
+        return repoPart ? `${user}/${repoPart}` : `${user}/${user}.github.io`;
+      }
+      // Handle standard GitHub URLs like https://github.com/username/repo-name(.git)
+      val = val
+        .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+        .replace(/\.git$/i, "")
+        .replace(/^\/+|\/+$/g, "");
+      const parts = val.split("/").filter(Boolean);
+      if (parts.length >= 2) return `${parts[0]}/${parts[1]}`;
+      return val;
     }
 
     function getGithubSyncConfig() {
@@ -1064,21 +1099,66 @@
     }
     function saveGithubSyncConfig(cfg) {
       writeStore(STORAGE_KEYS.githubSync, {
-        repo: String(cfg.repo || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/^\/+|\/+$/g, ""),
+        repo: normalizeGithubRepoInput(cfg.repo),
         branch: String(cfg.branch || "main").trim() || "main",
         token: String(cfg.token || "").trim()
       });
     }
 
-    // ==================== CLOUD & GITHUB LIVE AUTO-SYNC ====================
-    function buildFullStatePayload() {
+    function showGhSyncFeedback(message, type = "info") {
+      const box = document.getElementById("ghSyncFeedback");
+      if (!box) return;
+      if (!message) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      const styles = {
+        success: "bg-emerald-500/15 border-emerald-400/40 text-emerald-200",
+        error: "bg-red-500/15 border-red-400/40 text-red-200",
+        info: "bg-sky-500/15 border-sky-400/40 text-sky-200"
+      };
+      box.className = `p-3 rounded-xl text-xs font-medium border ${styles[type] || styles.info}`;
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    function buildGithubHeaders(token) {
       return {
-        settings: getSettings(),
-        creds: getAdminCreds(),
-        companies: getCompanies(),
-        offers: getOffers(),
-        redemptions: getRedemptions(),
-        updatedAt: Number(readStore(STORAGE_KEYS.updatedAt, 0)) || Date.now()
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+    }
+
+    async function autoDetectGithubRepoFromToken(token, usernameHint = "") {
+      const cleanToken = String(token || "").trim();
+      if (!cleanToken) throw new Error("Please paste your GitHub Personal Access Token first.");
+
+      const res = await fetch("https://api.github.com/user/repos?per_page=100&sort=updated", {
+        headers: buildGithubHeaders(cleanToken),
+        cache: "no-store"
+      });
+      if (res.status === 401) {
+        throw new Error("Invalid or expired GitHub token (401). Please generate a fresh Personal Access Token.");
+      }
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub API error (HTTP ${res.status})`);
+      }
+      const repos = await res.json();
+      if (!Array.isArray(repos) || repos.length === 0) {
+        throw new Error("No repositories accessible with this token. In GitHub token settings, grant access to your website repository with 'Contents: Read and write'.");
+      }
+
+      const hint = String(usernameHint || "").trim().toLowerCase();
+      let chosen = repos.find((r) => r.permissions && r.permissions.push && (!hint || r.full_name.toLowerCase().startsWith(hint + "/")));
+      if (!chosen) chosen = repos.find((r) => !hint || r.full_name.toLowerCase().startsWith(hint + "/"));
+      if (!chosen) chosen = repos[0];
+
+      return {
+        repo: chosen.full_name,
+        branch: chosen.default_branch || "main"
       };
     }
 
@@ -1160,22 +1240,68 @@
     }
 
     async function pushToGithubRepo(silent = true) {
-      const gh = getGithubSyncConfig();
-      if (!gh.repo || !gh.token) return false;
-      const apiUrl = `https://api.github.com/repos/${gh.repo}/contents/im-cashback-data.json`;
+      let gh = getGithubSyncConfig();
+      if (!gh.token) return false;
+      const headers = buildGithubHeaders(gh.token);
+
       try {
-        let sha = undefined;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, {
-          headers: {
-            Authorization: `Bearer ${gh.token}`,
-            Accept: "application/vnd.github+json"
-          }
+        // If user only typed a username (no slash), try auto-detecting the repo from the token
+        if (!gh.repo || !gh.repo.includes("/")) {
+          const detected = await autoDetectGithubRepoFromToken(gh.token, gh.repo);
+          gh = { ...gh, repo: detected.repo, branch: detected.branch };
+          saveGithubSyncConfig(gh);
+          const repoEl = document.getElementById("setGhRepo");
+          const branchEl = document.getElementById("setGhBranch");
+          if (repoEl) repoEl.value = gh.repo;
+          if (branchEl) branchEl.value = gh.branch;
+        }
+
+        // Verify repository access and detect default branch if needed
+        const repoRes = await fetch(`https://api.github.com/repos/${gh.repo}`, {
+          headers,
+          cache: "no-store"
         });
+        if (repoRes.status === 401) {
+          throw new Error("Invalid or expired Personal Access Token (401). Please generate a new token.");
+        }
+        if (repoRes.status === 404) {
+          throw new Error(`Repository "${gh.repo}" not found (404). Make sure it is "username/repository-name" (not just your username) and that your token has access to this repo.`);
+        }
+        if (!repoRes.ok) {
+          const errBody = await repoRes.json().catch(() => ({}));
+          throw new Error(errBody.message || `Cannot access repository (HTTP ${repoRes.status})`);
+        }
+        const repoInfo = await repoRes.json();
+        if (!gh.branch) {
+          gh.branch = repoInfo.default_branch || "main";
+          saveGithubSyncConfig(gh);
+        }
+
+        const apiUrl = `https://api.github.com/repos/${gh.repo}/contents/im-cashback-data.json`;
+        let sha = undefined;
+        let getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, {
+          headers,
+          cache: "no-store"
+        });
+
+        // If configured branch doesn't exist, retry using the repo's default branch
+        if (getRes.status === 404 && repoInfo.default_branch && repoInfo.default_branch !== gh.branch) {
+          gh.branch = repoInfo.default_branch;
+          saveGithubSyncConfig(gh);
+          const branchEl = document.getElementById("setGhBranch");
+          if (branchEl) branchEl.value = gh.branch;
+          getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch)}`, {
+            headers,
+            cache: "no-store"
+          });
+        }
+
         if (getRes.ok) {
           const existing = await getRes.json();
           sha = existing.sha;
         } else if (getRes.status !== 404) {
-          throw new Error(`GitHub check failed (HTTP ${getRes.status})`);
+          const errBody = await getRes.json().catch(() => ({}));
+          throw new Error(errBody.message || `GitHub check failed (HTTP ${getRes.status})`);
         }
 
         const jsonStr = JSON.stringify(buildFullStatePayload(), null, 2);
@@ -1187,8 +1313,7 @@
         const putRes = await fetch(apiUrl, {
           method: "PUT",
           headers: {
-            Authorization: `Bearer ${gh.token}`,
-            Accept: "application/vnd.github+json",
+            ...headers,
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
@@ -1200,12 +1325,20 @@
         });
         if (!putRes.ok) {
           const errBody = await putRes.json().catch(() => ({}));
-          throw new Error(errBody.message || `HTTP ${putRes.status}`);
+          if (putRes.status === 403) {
+            throw new Error("Permission denied (403): Your token does not have 'Contents: Read and write' permission on this repository.");
+          }
+          throw new Error(errBody.message || `GitHub commit failed (HTTP ${putRes.status})`);
         }
-        updateSyncIndicators(true, "GitHub Auto-Published");
+        updateSyncIndicators(true, `GitHub Synced (${gh.repo})`);
+        showGhSyncFeedback(
+          `✓ Published im-cashback-data.json to ${gh.repo} (${gh.branch}). GitHub Pages will reflect updates live within ~30–60 seconds.`,
+          "success"
+        );
         return true;
       } catch (err) {
         updateSyncIndicators(false, "GitHub Sync Error");
+        showGhSyncFeedback(`✕ ${err.message}`, "error");
         if (!silent) showToast(`GitHub Auto-Publish failed: ${err.message}`, "error");
         return false;
       }
@@ -2154,8 +2287,16 @@
       applyBranding();
       refreshAllAdminTables();
 
+      // Also save GitHub sync inputs if the user typed them before clicking Save Website Settings
+      const typedGhRepo = document.getElementById("setGhRepo").value.trim();
+      const typedGhBranch = document.getElementById("setGhBranch").value.trim() || "main";
+      const typedGhToken = document.getElementById("setGhToken").value.trim();
+      if (typedGhToken) {
+        saveGithubSyncConfig({ repo: typedGhRepo, branch: typedGhBranch, token: typedGhToken });
+      }
+
       const ghCfg = getGithubSyncConfig();
-      const hasSync = Boolean(getCloudSyncUrl() || (ghCfg.repo && ghCfg.token));
+      const hasSync = Boolean(getCloudSyncUrl() || (ghCfg.repo && ghCfg.token) || ghCfg.token);
       if (hasSync) {
         const synced = await triggerAutoSync(false);
         if (synced) {
@@ -2166,14 +2307,36 @@
       }
     });
 
+    document.getElementById("autoDetectGithubRepoBtn").addEventListener("click", async () => {
+      const token = document.getElementById("setGhToken").value.trim();
+      const repoHint = document.getElementById("setGhRepo").value.trim();
+      showGhSyncFeedback("Checking your GitHub token & repositories...", "info");
+      try {
+        const detected = await autoDetectGithubRepoFromToken(token, repoHint);
+        document.getElementById("setGhRepo").value = detected.repo;
+        document.getElementById("setGhBranch").value = detected.branch;
+        saveGithubSyncConfig({ repo: detected.repo, branch: detected.branch, token });
+        showGhSyncFeedback(
+          `✓ Detected repository: ${detected.repo} (branch: ${detected.branch}). Click "Connect & Auto-Publish Now" to publish!`,
+          "success"
+        );
+        showToast(`Detected ${detected.repo}!`, "success");
+      } catch (err) {
+        showGhSyncFeedback(`✕ ${err.message}`, "error");
+        showToast(err.message, "error");
+      }
+    });
+
     document.getElementById("connectGithubSyncBtn").addEventListener("click", async () => {
       const repo = document.getElementById("setGhRepo").value.trim();
       const branch = document.getElementById("setGhBranch").value.trim() || "main";
       const token = document.getElementById("setGhToken").value.trim();
-      if (!repo || !repo.includes("/") || !token) {
-        showToast("Enter a valid GitHub repo (username/repo) and Personal Access Token.", "error");
+      if (!token) {
+        showGhSyncFeedback("✕ Please paste your GitHub Personal Access Token first.", "error");
+        showToast("Please paste your GitHub Personal Access Token.", "error");
         return;
       }
+      showGhSyncFeedback("Connecting to GitHub & publishing im-cashback-data.json...", "info");
       saveGithubSyncConfig({ repo, branch, token });
       const ok = await pushToGithubRepo(false);
       if (ok) {
