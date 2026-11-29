@@ -59,10 +59,10 @@
       "planAmounts": {
         "MDC Monthly": 400,
         "MDC Yearly": 800,
-        "Trustseal": 1500
+        "Trustseal Yearly": 2000
       }
     }
   ],
   "redemptions": [],
-  "updatedAt": 1795981795577
+  "updatedAt": 1795981808288
 }
