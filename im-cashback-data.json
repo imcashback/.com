@@ -44,12 +44,12 @@
   "offers": [
     {
       "id": "offer_1",
-      "code": "IM289",
+      "code": "IM288",
       "active": true,
       "planAmounts": {
         "MDC Monthly": 500,
         "MDC Yearly": 1000,
-        "Trustseal": 2000
+        "Trustseal Yearly": 0
       }
     },
     {
@@ -64,5 +64,5 @@
     }
   ],
   "redemptions": [],
-  "updatedAt": 1795981765556
+  "updatedAt": 1795981780964
 }
