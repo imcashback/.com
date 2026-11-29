@@ -35,7 +35,7 @@
       min-height: 100vh;
     }
 
-    /* IndiaMART-Inspired Corporate & Executive Backgrounds */
+    /* Corporate & Executive Backgrounds */
     .bg-pro-indiamart {
       background-color: #f3f5f8;
       background-image:
@@ -69,7 +69,7 @@
       background: #f3f5f8;
     }
 
-    /* Primary Teal CTA (IndiaMART style) */
+    /* Primary Teal CTA */
     .btn-im-teal {
       background: linear-gradient(135deg, var(--secondary), #00897b);
       color: #ffffff;
@@ -84,18 +84,6 @@
       transform: translateY(0);
     }
 
-    /* Primary Navy CTA */
-    .btn-im-navy {
-      background: linear-gradient(135deg, var(--primary), #1d2070);
-      color: #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-im-navy:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px -8px rgba(46, 49, 146, 0.5);
-    }
-
     .input-theme {
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -105,13 +93,34 @@
       box-shadow: 0 0 0 3px rgba(0, 166, 153, 0.16);
     }
 
-    /* Luxury Cashback Claimed Shimmer (Page 3) */
+    /* Dynamic Shimmer Typography for Cashback App Receipt Styles */
     @keyframes goldShimmer {
       0% { background-position: -200% center; }
       100% { background-position: 200% center; }
     }
     .gold-shimmer-text {
       background: linear-gradient(90deg, #fde68a 0%, #fbbf24 30%, #ffffff 50%, #fbbf24 70%, #fde68a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 3.2s linear infinite;
+    }
+    .mint-shimmer-text {
+      background: linear-gradient(90deg, #a7f3d0 0%, #34d399 30%, #ffffff 50%, #34d399 70%, #a7f3d0 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 3.2s linear infinite;
+    }
+    .cyan-shimmer-text {
+      background: linear-gradient(90deg, #bae6fd 0%, #38bdf8 30%, #ffffff 50%, #38bdf8 70%, #bae6fd 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 3.2s linear infinite;
+    }
+    .violet-shimmer-text {
+      background: linear-gradient(90deg, #f5d0fe 0%, #e879f9 30%, #ffffff 50%, #c084fc 70%, #f5d0fe 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -168,27 +177,24 @@
     </div>
   </div>
 
-  <!-- IndiaMART-Style Deep Navy Top Header + Teal Accent Strip -->
+  <!-- Deep Navy Top Header + Teal Accent Strip (Admin Login Hidden from Customers; Click IM Logo 5x to Open Admin) -->
   <header class="sticky top-0 z-40 shadow-md">
     <div style="background-color: var(--primary);" class="text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <button id="navHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+        <button id="navHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none select-none cursor-pointer">
           <img id="navLogoImg" src="" alt="Brand Logo" class="hidden h-9 w-auto max-w-[140px] object-contain rounded-lg bg-white p-1" />
           <div id="navLogoFallback" class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-base text-white shadow-inner border border-white/20" style="background-color: var(--secondary);">
             IM
           </div>
           <div>
             <span id="navBrandName" class="block text-base sm:text-lg font-extrabold tracking-tight leading-tight text-white">IM Cashback</span>
-            <span class="block text-[11px] font-medium text-white/80">Official Cashback &amp; Rewards Portal</span>
+            <span class="block text-[11px] font-medium text-white/80">Cashback &amp; Rewards Portal</span>
           </div>
         </button>
 
         <div class="flex items-center gap-2">
           <button id="navPortalBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
             &larr; Customer Portal
-          </button>
-          <button id="navAdminBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#2e3192] hover:bg-slate-100 transition shadow-sm">
-            Admin Login
           </button>
         </div>
       </div>
@@ -198,21 +204,20 @@
 
   <!-- ==================== CUSTOMER PORTAL VIEW ==================== -->
   <main id="customerView" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
-    <!-- PAGE 1: IndiaMART-Style Registered Mobile Verification -->
+    <!-- PAGE 1: Company Name (Partial Match) + Registered Mobile Verification -->
     <section id="page1Card" class="bg-white rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-200 overflow-hidden">
-      <!-- IndiaMART Navy-Teal Banner Header -->
       <div class="px-6 sm:px-8 py-6 text-white relative overflow-hidden" style="background: linear-gradient(115deg, var(--primary) 0%, #23277a 55%, var(--secondary) 100%);">
         <div class="relative z-10">
           <h1 id="page1Heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-            Verify Your Registered Mobile Number
+            Verify Your Company &amp; Registered Mobile
           </h1>
           <p id="page1Subheading" class="mt-1.5 text-xs sm:text-sm text-white/90 leading-relaxed max-w-xl">
-            Enter your registered 10-digit mobile number to check eligibility, choose your subscription plan, and claim your assured cashback.
+            Enter your company name and registered 10-digit mobile number to check eligibility, choose your subscription plan, and claim your assured cashback.
           </p>
         </div>
       </div>
 
-      <!-- Trust Strip (IndiaMART Style) -->
+      <!-- Trust Strip -->
       <div class="grid grid-cols-3 divide-x divide-slate-200 bg-[#f8fafc] border-b border-slate-200 text-center py-2.5 px-2">
         <div class="px-1">
           <p class="text-[11px] sm:text-xs font-bold text-[#2e3192]">Instant Check</p>
@@ -220,7 +225,7 @@
         </div>
         <div class="px-1">
           <p class="text-[11px] sm:text-xs font-bold text-[#00a699]">100% Assured</p>
-          <p class="text-[10px] text-slate-500">Official Receipt</p>
+          <p class="text-[10px] text-slate-500">Verified Receipt</p>
         </div>
         <div class="px-1">
           <p class="text-[11px] sm:text-xs font-bold text-[#2e3192]">24-Hr Payout</p>
@@ -232,6 +237,22 @@
         <div id="page1Alert" class="hidden mb-5 p-4 rounded-xl text-sm font-semibold border"></div>
 
         <form id="verifyCompanyForm" class="space-y-5" novalidate>
+          <!-- Company Name (Required; Partial Match Allowed) -->
+          <div>
+            <label for="inputCompanyName" class="block text-sm font-bold text-slate-800 mb-2">
+              Company Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputCompanyName"
+              maxlength="120"
+              placeholder="Enter your company name"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm sm:text-base font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 input-theme"
+              required
+            />
+          </div>
+
+          <!-- Registered Mobile Number -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <label for="inputMobile" class="block text-sm font-bold text-slate-800">
@@ -247,8 +268,10 @@
                 type="tel"
                 id="inputMobile"
                 inputmode="numeric"
-                maxlength="14"
-                placeholder="Enter 10-digit registered mobile number"
+                maxlength="10"
+                pattern="[6-9][0-9]{9}"
+                autocomplete="off"
+                placeholder="Enter 10-digit number only (no +91 or 0)"
                 class="w-full px-4 py-3.5 text-sm sm:text-base font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
                 required
               />
@@ -261,7 +284,7 @@
           </button>
         </form>
 
-        <!-- How It Works (IndiaMART Clean Card List) -->
+        <!-- How It Works -->
         <div class="mt-8 pt-6 border-t border-slate-200">
           <div class="flex items-center gap-2 mb-3.5">
             <span class="w-1.5 h-5 rounded-full" style="background-color: var(--secondary);"></span>
@@ -272,21 +295,20 @@
       </div>
     </section>
 
-    <!-- PAGE 2: IndiaMART-Style Plan Selection & Cashback Code Entry -->
+    <!-- PAGE 2: Plan Selection & Cashback Code Entry -->
     <section id="page2Card" class="hidden bg-white rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-200 overflow-hidden">
-      <!-- Verified Header Banner -->
       <div class="px-6 sm:px-8 py-6 text-white" style="background: linear-gradient(115deg, var(--primary) 0%, #23277a 55%, var(--secondary) 100%);">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 mb-2">
-              &#10003; Mobile Number Verified
+              &#10003; Company &amp; Mobile Verified
             </span>
             <h2 id="page2Heading" class="text-xl sm:text-2xl font-extrabold tracking-tight">
-              Select Plan &amp; Enter Cashback Code
+              Select Your Plan &amp; Enter Cashback Code
             </h2>
           </div>
           <button id="backToPage1Btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-white/15 hover:bg-white/25 border border-white/25 transition">
-            &larr; Change Number
+            &larr; Change Details
           </button>
         </div>
         <p id="page2Subheading" class="mt-1.5 text-xs sm:text-sm text-white/90">
@@ -294,12 +316,18 @@
         </p>
       </div>
 
-      <!-- Verified Number Strip -->
+      <!-- Verified Company & Number Strip -->
       <div class="px-6 sm:px-8 py-3.5 bg-[#e6f7f5] border-b border-[#b2e5df] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[#00a699] text-white flex items-center justify-center text-xs font-bold">&#10003;</span>
-          <span class="text-slate-600 font-medium">Registered Mobile:</span>
-          <strong id="verifiedMobileLabel" class="text-[#2e3192] font-extrabold">+91 —</strong>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#00a699] text-white flex items-center justify-center text-xs font-bold">&#10003;</span>
+            <span class="text-slate-600 font-medium">Company:</span>
+            <strong id="verifiedCompanyLabel" class="text-[#2e3192] font-extrabold">—</strong>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-600 font-medium">Mobile:</span>
+            <strong id="verifiedMobileLabel" class="text-[#2e3192] font-extrabold">+91 —</strong>
+          </div>
         </div>
         <span class="px-2.5 py-1 rounded-full bg-white text-[#00897b] border border-[#00a699]/30 text-[11px] font-extrabold">
           Eligible for Cashback
@@ -310,7 +338,6 @@
         <div id="page2Alert" class="hidden mb-5 p-4 rounded-xl text-sm font-semibold border"></div>
 
         <form id="redeemCodeForm" class="space-y-6" novalidate>
-          <!-- Subscription Plan Selector (Single Select Tiles) -->
           <div>
             <label id="page2PlanQuestionLabel" class="block text-sm font-extrabold text-slate-800 mb-3">
               Which subscription plan would you like to choose? <span class="text-red-500">*</span>
@@ -318,7 +345,6 @@
             <div id="page2PlanOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
           </div>
 
-          <!-- Cashback Offer Code -->
           <div>
             <label for="inputCashbackCode" class="block text-sm font-extrabold text-slate-800 mb-2">
               Cashback Offer Code <span class="text-red-500">*</span>
@@ -339,21 +365,21 @@
       </div>
     </section>
 
-    <!-- PAGE 3: Luxury Claimed Cashback Receipt -->
+    <!-- PAGE 3: Dynamic Cashback-App Styled Claimed Cashback Receipt (Randomly Switches Among 5 Designs) -->
     <section id="page3Card" class="hidden">
-      <div class="bg-white rounded-3xl shadow-2xl shadow-slate-900/15 border border-slate-200 overflow-hidden relative">
+      <div id="resCardShell" class="bg-white rounded-3xl shadow-2xl shadow-slate-900/15 border border-slate-200 overflow-hidden relative">
         <!-- Confetti Layer -->
         <div id="confettiLayer" class="absolute inset-x-0 top-0 h-64 overflow-hidden pointer-events-none z-20"></div>
 
-        <!-- Luxury Dark Vault Hero -->
-        <div class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-6 sm:px-8 pt-8 pb-9 text-center text-white overflow-hidden">
-          <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-teal-400/15 blur-3xl pointer-events-none"></div>
+        <!-- Dynamic Cashback App Hero Banner -->
+        <div id="resHeroBanner" class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-6 sm:px-8 pt-8 pb-9 text-center text-white overflow-hidden transition-all duration-500">
+          <div id="resOrbTop" class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+          <div id="resOrbBottom" class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-teal-400/15 blur-3xl pointer-events-none"></div>
 
           <div class="relative z-10">
             <p id="resBrandHeader" class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300/90 mb-3">IM Cashback</p>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div id="resStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4">
+              <span id="resStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Cashback Claimed &amp; Verified
             </div>
 
@@ -361,10 +387,10 @@
               Congratulations! Your Cashback Is Confirmed
             </h2>
 
-            <!-- Gold-Trimmed Vault Amount Display -->
-            <div class="mt-6 max-w-sm mx-auto rounded-2xl p-[1.5px] bg-gradient-to-r from-amber-300/60 via-yellow-200 to-amber-500/60 shadow-lg shadow-amber-500/10">
-              <div class="rounded-2xl bg-slate-950/90 backdrop-blur px-6 py-5">
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Approved Cashback Reward</p>
+            <!-- Dynamic Reward Vault Amount Display -->
+            <div id="resVaultFrame" class="mt-6 max-w-sm mx-auto rounded-2xl p-[1.5px] bg-gradient-to-r from-amber-300/60 via-yellow-200 to-amber-500/60 shadow-lg shadow-amber-500/10">
+              <div id="resVaultInner" class="rounded-2xl bg-slate-950/90 backdrop-blur px-6 py-5">
+                <p id="resVaultLabel" class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Approved Cashback Reward</p>
                 <p id="resAmountDisplay" class="mt-1 text-4xl sm:text-5xl font-black tracking-tight gold-shimmer-text">
                   ₹0
                 </p>
@@ -382,7 +408,7 @@
         <!-- Receipt Breakdown -->
         <div class="p-6 sm:p-8 space-y-6">
           <!-- Copyable Reference ID Bar -->
-          <div class="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+          <div id="resRefBar" class="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
             <div class="cursor-pointer select-all" id="resReferenceIdBox" title="Click to copy Reference ID">
               <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Unique Reference ID</p>
               <p id="resReferenceId" class="text-base sm:text-lg font-mono font-extrabold tracking-wider text-amber-300 mt-0.5">—</p>
@@ -394,6 +420,10 @@
 
           <!-- 2-Column Details Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="sm:col-span-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Company Name</p>
+              <p id="resCompanyName" class="mt-1 font-bold text-slate-900">—</p>
+            </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Registered Mobile</p>
               <p id="resMobile" class="mt-1 font-bold text-slate-900">+91 —</p>
@@ -449,7 +479,7 @@
     </section>
   </main>
 
-  <!-- ==================== ADMIN LOGIN VIEW ==================== -->
+  <!-- ==================== HIDDEN ADMIN LOGIN VIEW (5 Clicks on IM Logo) ==================== -->
   <main id="adminLoginView" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-12 flex items-center">
     <div class="w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
       <div class="text-center mb-6">
@@ -457,19 +487,19 @@
           AD
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900">Admin Dashboard Login</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in to manage settings, registered numbers, offers, and live sync.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Sign in to manage settings, companies, offers, and live sync.</p>
       </div>
 
       <div id="adminLoginAlert" class="hidden mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-red-50 border border-red-200 text-red-700"></div>
 
-      <form id="adminLoginForm" class="space-y-4">
+      <form id="adminLoginForm" class="space-y-4" autocomplete="off">
         <div>
           <label for="adminLoginUser" class="block text-xs font-bold text-slate-700 mb-1">Username / Email</label>
-          <input type="text" id="adminLoginUser" required placeholder="admin@cashback.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme" />
+          <input type="text" id="adminLoginUser" required autocomplete="off" placeholder="admin@cashback.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme" />
         </div>
         <div>
           <label for="adminLoginPass" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-          <input type="password" id="adminLoginPass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme" />
+          <input type="password" id="adminLoginPass" required autocomplete="new-password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm input-theme" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm btn-im-teal shadow">
           Sign In to Admin Panel
@@ -483,7 +513,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Admin Control Center</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage registered mobile numbers, subscription plans, cashback offers, and automatic live sync.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage registered companies, subscription plans, cashback offers, and automatic live sync.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
@@ -511,7 +541,7 @@
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
       <button data-tab="tabStats" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2e3192] text-white transition">Dashboard Stats</button>
       <button data-tab="tabSettings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Website Settings &amp; GitHub Sync</button>
-      <button data-tab="tabCompanies" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Registered Numbers</button>
+      <button data-tab="tabCompanies" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Registered Companies</button>
       <button data-tab="tabOffers" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Cashback Offers</button>
       <button data-tab="tabRedemptions" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Redemptions</button>
     </div>
@@ -520,7 +550,7 @@
     <section id="tabStats" class="admin-tab-panel space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Numbers</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Companies</p>
           <p id="statTotalCompanies" class="mt-2 text-3xl font-black text-slate-900">0</p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -545,6 +575,7 @@
               <tr class="border-b border-slate-200 text-slate-500">
                 <th class="py-2.5 pr-4">Date</th>
                 <th class="py-2.5 pr-4">Ref ID</th>
+                <th class="py-2.5 pr-4">Company</th>
                 <th class="py-2.5 pr-4">Mobile</th>
                 <th class="py-2.5 pr-4">Plan</th>
                 <th class="py-2.5 pr-4">Code</th>
@@ -559,7 +590,6 @@
 
     <!-- TAB 2: WEBSITE SETTINGS & GITHUB AUTO-SYNC -->
     <section id="tabSettings" class="admin-tab-panel hidden space-y-6">
-      <!-- Live Website Auto-Sync (GitHub Pages) -->
       <div id="cloudSyncCard" class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -598,12 +628,12 @@
             </div>
             <div>
               <label for="setGhToken" class="block text-[11px] font-bold text-slate-300 mb-1">GitHub Personal Access Token</label>
-              <input type="password" id="setGhToken" placeholder="github_pat_... or ghp_..." class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
+              <input type="password" id="setGhToken" autocomplete="new-password" placeholder="github_pat_... or ghp_..." class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
             </div>
           </div>
           <div id="ghSyncFeedback" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-[11px] text-slate-400">Enter <strong>username/repo-name</strong> (not just username) and a token with <strong>Contents: Read &amp; Write</strong> permission, or click <strong>Auto-Detect Repo</strong>.</p>
+            <p class="text-[11px] text-slate-400">Enter <strong>username/repo-name</strong> and a token with <strong>Contents: Read &amp; Write</strong> permission, or click <strong>Auto-Detect Repo</strong>.</p>
             <button id="connectGithubSyncBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-slate-950 transition">
               Connect &amp; Auto-Publish Now
             </button>
@@ -617,12 +647,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="md:col-span-2">
               <label for="setCloudSyncUrl" class="block text-[11px] font-bold text-slate-300 mb-1">Firebase Realtime Database URL</label>
-              <input
-                type="url"
-                id="setCloudSyncUrl"
-                placeholder="https://your-project-default-rtdb.firebaseio.com"
-                class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400"
-              />
+              <input type="url" id="setCloudSyncUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-emerald-400" />
             </div>
             <div class="flex items-end">
               <button id="connectCloudSyncBtn" type="button" class="w-full py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-sky-400 hover:bg-sky-300 text-slate-950 transition">
@@ -635,7 +660,7 @@
         <!-- Option 3: Manual 1-Click Export -->
         <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
           <p class="text-xs text-slate-300">
-            Or download an updated <code class="font-mono text-white">index.html</code> anytime with all current settings, numbers &amp; offers baked in:
+            Or download an updated <code class="font-mono text-white">index.html</code> anytime with all current settings, companies &amp; offers baked in:
           </p>
           <button id="downloadGithubHtmlBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow">
             Download Updated index.html for GitHub
@@ -655,7 +680,7 @@
           <div>
             <label for="setBgStyle" class="block text-xs font-bold text-slate-700 mb-1">Background Style</label>
             <select id="setBgStyle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white input-theme">
-              <option value="indiamart">IndiaMART Corporate Clean (Default)</option>
+              <option value="indiamart">Corporate Clean (Default)</option>
               <option value="aurora">Aurora Prism &amp; Silk</option>
               <option value="vault">Fintech Geometric Vault</option>
               <option value="obsidian">Obsidian Executive Dark</option>
@@ -682,7 +707,6 @@
           </div>
         </div>
 
-        <!-- Page 1 & Page 2 Copy -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
           <div>
             <label for="setPage1Heading" class="block text-xs font-bold text-slate-700 mb-1">Page 1 Heading</label>
@@ -702,7 +726,6 @@
           </div>
         </div>
 
-        <!-- Editable Subscription Plan Options -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -716,7 +739,6 @@
           <div id="settingsPlansList" class="space-y-2"></div>
         </div>
 
-        <!-- How It Works Steps -->
         <div>
           <label for="setHowItWorks" class="block text-xs font-bold text-slate-700 mb-1">How It Works (One step per line)</label>
           <textarea id="setHowItWorks" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme"></textarea>
@@ -733,7 +755,6 @@
           </div>
         </div>
 
-        <!-- Admin Credentials -->
         <div class="pt-4 border-t border-slate-100">
           <h4 class="text-sm font-extrabold text-slate-900 mb-3">Change Admin Username &amp; Password</h4>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -743,7 +764,7 @@
             </div>
             <div>
               <label for="newAdminPassword" class="block text-xs font-bold text-slate-700 mb-1">New Password (leave blank to keep current)</label>
-              <input type="password" id="newAdminPassword" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              <input type="password" id="newAdminPassword" autocomplete="new-password" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
             </div>
           </div>
         </div>
@@ -756,23 +777,27 @@
       </form>
     </section>
 
-    <!-- TAB 3: REGISTERED MOBILE NUMBERS ONLY -->
+    <!-- TAB 3: REGISTERED COMPANIES & MOBILE NUMBERS -->
     <section id="tabCompanies" class="admin-tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
-          <h3 id="companyFormTitle" class="text-base font-extrabold text-slate-900 mb-4">Add Registered Mobile Number</h3>
+          <h3 id="companyFormTitle" class="text-base font-extrabold text-slate-900 mb-4">Add Registered Company</h3>
           <form id="companyForm" class="space-y-4">
             <input type="hidden" id="editCompanyId" />
+            <div>
+              <label for="compNameInput" class="block text-xs font-bold text-slate-700 mb-1">Company Name *</label>
+              <input type="text" id="compNameInput" required maxlength="120" placeholder="e.g. Apex Industrial Supplies" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+            </div>
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="compMobileInput" class="block text-xs font-bold text-slate-700">Registered Mobile Number *</label>
                 <span id="compMobileCounter" class="text-[11px] font-semibold text-slate-400">0/10</span>
               </div>
-              <input type="tel" id="compMobileInput" required maxlength="14" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
+              <input type="tel" id="compMobileInput" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="off" placeholder="10-digit number only (no +91 or 0)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm input-theme" />
               <p id="compMobileFeedback" class="mt-1 text-[11px] font-medium text-slate-500 min-h-[1rem]"></p>
             </div>
             <div class="flex gap-2">
-              <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm btn-im-teal">Save Number</button>
+              <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm btn-im-teal">Save Company</button>
               <button type="button" id="cancelEditCompanyBtn" class="hidden px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
             </div>
           </form>
@@ -780,7 +805,7 @@
           <!-- Bulk CSV Import -->
           <div class="mt-6 pt-5 border-t border-slate-100 space-y-2.5">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Bulk CSV Import</h4>
-            <p class="text-[11px] text-slate-500">Upload a CSV/TXT with 10-digit mobile numbers (one per line).</p>
+            <p class="text-[11px] text-slate-500">Upload a CSV with <code class="font-mono">Company Name,Mobile</code> (one per line).</p>
             <input type="file" id="csvFileInput" accept=".csv,.txt" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:font-semibold" />
             <button type="button" id="uploadCsvBtn" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-[#2e3192] hover:bg-[#1f2275] text-white transition">
               Import CSV File
@@ -790,14 +815,15 @@
 
         <div class="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="text-base font-extrabold text-slate-900">Registered Mobile Numbers</h3>
-            <input type="search" id="companySearchInput" placeholder="Search mobile number..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm input-theme w-full sm:w-64" />
+            <h3 class="text-base font-extrabold text-slate-900">Registered Companies &amp; Numbers</h3>
+            <input type="search" id="companySearchInput" placeholder="Search company or mobile..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm input-theme w-full sm:w-64" />
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-slate-200 text-slate-500">
-                  <th class="py-2.5 pr-4">Registered Mobile Number</th>
+                  <th class="py-2.5 pr-4">Company Name</th>
+                  <th class="py-2.5 pr-4">Registered Mobile</th>
                   <th class="py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
@@ -859,7 +885,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h3 class="text-base font-extrabold text-slate-900">All Cashback Redemptions</h3>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="search" id="redemptionSearchInput" placeholder="Search mobile, ref, code..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm input-theme w-56" />
+            <input type="search" id="redemptionSearchInput" placeholder="Search company, mobile, ref, code..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm input-theme w-56" />
             <button id="exportRedemptionsCsvBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#2e3192] hover:bg-[#1f2275] text-white transition">
               Export CSV Report
             </button>
@@ -871,6 +897,7 @@
               <tr class="border-b border-slate-200 text-slate-500">
                 <th class="py-2.5 pr-4">Date</th>
                 <th class="py-2.5 pr-4">Ref ID</th>
+                <th class="py-2.5 pr-4">Company</th>
                 <th class="py-2.5 pr-4">Mobile</th>
                 <th class="py-2.5 pr-4">Selected Plan</th>
                 <th class="py-2.5 pr-4">Code</th>
@@ -893,16 +920,16 @@
   </footer>
 
   <script>
-    // ==================== SAFE STORAGE & DEFAULT DATA ====================
+    // ==================== SAFE STORAGE, SECURITY & DEFAULT DATA ====================
     const STORAGE_KEYS = {
-      settings: "im_cb_settings_v5",
-      creds: "im_cb_creds_v5",
-      companies: "im_cb_companies_v5",
-      offers: "im_cb_offers_v5",
-      redemptions: "im_cb_redemptions_v5",
-      cloudSyncUrl: "im_cb_cloud_sync_url_v5",
-      githubSync: "im_cb_github_sync_v5",
-      updatedAt: "im_cb_updated_at_v5"
+      settings: "im_cb_settings_v6",
+      creds: "im_cb_creds_v6",
+      companies: "im_cb_companies_v6",
+      offers: "im_cb_offers_v6",
+      redemptions: "im_cb_redemptions_v6",
+      cloudSyncUrl: "im_cb_cloud_sync_url_v6",
+      githubSync: "im_cb_github_sync_v6",
+      updatedAt: "im_cb_updated_at_v6"
     };
 
     const DEFAULT_SETTINGS = {
@@ -911,13 +938,13 @@
       secondaryColor: "#00a699",
       bgStyle: "indiamart",
       logoDataUrl: "",
-      page1Heading: "Verify Your Registered Mobile Number",
-      page1Subheading: "Enter your registered 10-digit mobile number to check eligibility, choose your subscription plan, and claim your assured cashback.",
+      page1Heading: "Verify Your Company & Registered Mobile",
+      page1Subheading: "Enter your company name and registered 10-digit mobile number to check eligibility, choose your subscription plan, and claim your assured cashback.",
       page2Heading: "Select Your Plan & Enter Cashback Code",
       page2PlanQuestion: "Which subscription plan would you like to choose?",
       plans: ["MDC Monthly", "MDC Yearly", "Trustseal"],
       howItWorks: [
-        "Enter your registered 10-digit mobile number to verify your eligibility.",
+        "Enter your company name and registered 10-digit mobile number to verify your eligibility.",
         "Choose your preferred subscription plan and enter your cashback offer code.",
         "Receive your confirmed cashback receipt along with a unique Reference ID.",
         "Proceed to the payment page and complete your subscription to receive your cashback within 24 hours."
@@ -926,15 +953,38 @@
       footerText: "© 2026 IM Cashback. All rights reserved."
     };
 
+    // Salted hash so plain-text passwords are never stored in synced JSON or exported HTML
+    function hashSecret(str) {
+      const input = `im_cb_salt_v6::${String(str || "")}`;
+      let h1 = 0xdeadbeef ^ input.length;
+      let h2 = 0x41c6ce57 ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "h6_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
     const DEFAULT_CREDS = {
       username: "admin@cashback.com",
-      password: "admin123"
+      passwordHash: hashSecret("admin123")
     };
 
+    function isSafeImageDataUrl(url) {
+      return typeof url === "string" && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-zA-Z0-9+/=]+$/.test(url.trim());
+    }
+
+    function sanitizeText(str, maxLen = 160) {
+      return String(str ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+    }
+
     const DEFAULT_COMPANIES = [
-      { id: "comp_1", mobile: "9876543210" },
-      { id: "comp_2", mobile: "9820112233" },
-      { id: "comp_3", mobile: "9845012345" }
+      { id: "comp_1", name: "Apex Industrial Supplies", mobile: "9876543210" },
+      { id: "comp_2", name: "Bharat Precision Engineering Pvt Ltd", mobile: "9820112233" },
+      { id: "comp_3", name: "Sunrise Packaging Solutions", mobile: "9845012345" }
     ];
 
     const DEFAULT_OFFERS = [
@@ -992,20 +1042,24 @@
       if (!Array.isArray(merged.howItWorks) || merged.howItWorks.length === 0) {
         merged.howItWorks = [...DEFAULT_SETTINGS.howItWorks];
       }
-      // Auto-upgrade legacy grammar defaults if still saved in cache
-      if (merged.page2PlanQuestion === "Which plan do you plan to subscribe to?") {
-        merged.page2PlanQuestion = DEFAULT_SETTINGS.page2PlanQuestion;
-      }
-      if (merged.page1Subheading === "Enter your registered 10-digit mobile number to check eligibility, select your subscription plan, and claim your assured cashback.") {
-        merged.page1Subheading = DEFAULT_SETTINGS.page1Subheading;
-      }
       return merged;
     }
 
     function getAdminCreds() {
       const embedded = getEmbeddedState().creds || {};
       const stored = readStore(STORAGE_KEYS.creds, null);
-      return { ...DEFAULT_CREDS, ...embedded, ...(stored || {}) };
+      const merged = { ...DEFAULT_CREDS, ...embedded, ...(stored || {}) };
+      if (merged.password && !merged.passwordHash) {
+        merged.passwordHash = hashSecret(merged.password);
+      }
+      delete merged.password;
+      if (!merged.passwordHash) merged.passwordHash = DEFAULT_CREDS.passwordHash;
+      return merged;
+    }
+
+    function verifyAdminPassword(plainPass, creds) {
+      const targetHash = creds && creds.passwordHash ? creds.passwordHash : DEFAULT_CREDS.passwordHash;
+      return hashSecret(plainPass) === targetHash;
     }
 
     function getCompanies() {
@@ -1075,14 +1129,12 @@
     function normalizeGithubRepoInput(raw) {
       let val = String(raw || "").trim();
       if (!val) return "";
-      // Handle GitHub Pages URLs like https://username.github.io/repo-name or https://username.github.io
       const pagesMatch = val.match(/^https?:\/\/([^/.]+)\.github\.io(?:\/([^/?#]+))?/i);
       if (pagesMatch) {
         const user = pagesMatch[1];
         const repoPart = pagesMatch[2];
         return repoPart ? `${user}/${repoPart}` : `${user}/${user}.github.io`;
       }
-      // Handle standard GitHub URLs like https://github.com/username/repo-name(.git)
       val = val
         .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
         .replace(/\.git$/i, "")
@@ -1148,7 +1200,7 @@
       }
       const repos = await res.json();
       if (!Array.isArray(repos) || repos.length === 0) {
-        throw new Error("No repositories accessible with this token. In GitHub token settings, grant access to your website repository with 'Contents: Read and write'.");
+        throw new Error("No repositories accessible with this token. Grant access with 'Contents: Read and write'.");
       }
 
       const hint = String(usernameHint || "").trim().toLowerCase();
@@ -1168,7 +1220,12 @@
         writeStore(STORAGE_KEYS.settings, { ...DEFAULT_SETTINGS, ...state.settings });
       }
       if (state.creds && typeof state.creds === "object") {
-        writeStore(STORAGE_KEYS.creds, { ...DEFAULT_CREDS, ...state.creds });
+        const cleanCreds = { ...DEFAULT_CREDS, ...state.creds };
+        if (cleanCreds.password && !cleanCreds.passwordHash) {
+          cleanCreds.passwordHash = hashSecret(cleanCreds.password);
+        }
+        delete cleanCreds.password;
+        writeStore(STORAGE_KEYS.creds, cleanCreds);
       }
       if (Array.isArray(state.companies)) {
         writeStore(STORAGE_KEYS.companies, state.companies);
@@ -1245,7 +1302,6 @@
       const headers = buildGithubHeaders(gh.token);
 
       try {
-        // If user only typed a username (no slash), try auto-detecting the repo from the token
         if (!gh.repo || !gh.repo.includes("/")) {
           const detected = await autoDetectGithubRepoFromToken(gh.token, gh.repo);
           gh = { ...gh, repo: detected.repo, branch: detected.branch };
@@ -1256,16 +1312,15 @@
           if (branchEl) branchEl.value = gh.branch;
         }
 
-        // Verify repository access and detect default branch if needed
         const repoRes = await fetch(`https://api.github.com/repos/${gh.repo}`, {
           headers,
           cache: "no-store"
         });
         if (repoRes.status === 401) {
-          throw new Error("Invalid or expired Personal Access Token (401). Please generate a new token.");
+          throw new Error("Invalid or expired Personal Access Token (401).");
         }
         if (repoRes.status === 404) {
-          throw new Error(`Repository "${gh.repo}" not found (404). Make sure it is "username/repository-name" (not just your username) and that your token has access to this repo.`);
+          throw new Error(`Repository "${gh.repo}" not found (404). Use "username/repository-name".`);
         }
         if (!repoRes.ok) {
           const errBody = await repoRes.json().catch(() => ({}));
@@ -1284,7 +1339,6 @@
           cache: "no-store"
         });
 
-        // If configured branch doesn't exist, retry using the repo's default branch
         if (getRes.status === 404 && repoInfo.default_branch && repoInfo.default_branch !== gh.branch) {
           gh.branch = repoInfo.default_branch;
           saveGithubSyncConfig(gh);
@@ -1326,7 +1380,7 @@
         if (!putRes.ok) {
           const errBody = await putRes.json().catch(() => ({}));
           if (putRes.status === 403) {
-            throw new Error("Permission denied (403): Your token does not have 'Contents: Read and write' permission on this repository.");
+            throw new Error("Permission denied (403): Enable 'Contents: Read and write' on your GitHub token.");
           }
           throw new Error(errBody.message || `GitHub commit failed (HTTP ${putRes.status})`);
         }
@@ -1400,13 +1454,151 @@
       }
     }
 
-    // ==================== HELPERS & UI UTILITIES ====================
+    // ==================== HELPERS, MASKING & 5 RANDOM CASHBACK-APP RECEIPT THEMES ====================
     let isAdminLoggedIn = false;
     let verifiedCompany = null;
     let selectedPlan = "";
     let lastReceiptRecord = null;
+    let currentReceiptTheme = null;
+    let lastReceiptThemeId = "";
     let pendingLogoDataUrl = null;
     let confirmCallback = null;
+    let adminFailedAttempts = 0;
+    let adminLockoutUntil = 0;
+
+    // 5 Distinct Cashback-App Inspired Designs (Randomly Applied on Page 3)
+    const RECEIPT_THEMES = [
+      {
+        id: "cred_gold",
+        heroClasses: "bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950",
+        orbTopClass: "bg-amber-400/20",
+        orbBottomClass: "bg-teal-400/15",
+        brandClass: "text-amber-300/90",
+        badgeClass: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300",
+        dotClass: "bg-emerald-400",
+        vaultFrameClass: "bg-gradient-to-r from-amber-300/70 via-yellow-200 to-amber-500/70 shadow-amber-500/20",
+        vaultInnerClass: "bg-slate-950/90",
+        vaultLabelClass: "text-slate-400",
+        amountShimmerClass: "gold-shimmer-text",
+        planPillClass: "bg-white/10 text-amber-200",
+        refBarClass: "bg-slate-900",
+        refTextClass: "text-amber-300",
+        confettiColors: ["#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#ffffff"],
+        canvas: { grad: ["#020617", "#0f172a", "#1e1b4b"], brand: "#fcd34d", badgeBg: "rgba(16,185,129,0.18)", badgeTxt: "#6ee7b7", boxBg: "rgba(2,6,23,0.88)", boxStroke: "#f59e0b", amt: "#fde68a", plan: "#fbbf24", refBg: "#0f172a", refTxt: "#fcd34d" }
+      },
+      {
+        id: "gpay_festive",
+        heroClasses: "bg-gradient-to-br from-[#0f4c81] via-[#1a73e8] to-[#00a699]",
+        orbTopClass: "bg-yellow-300/25",
+        orbBottomClass: "bg-emerald-300/25",
+        brandClass: "text-sky-100",
+        badgeClass: "bg-white/20 border-white/40 text-white",
+        dotClass: "bg-yellow-300",
+        vaultFrameClass: "bg-gradient-to-r from-yellow-200 via-white to-emerald-200 shadow-sky-900/25",
+        vaultInnerClass: "bg-[#0c3366]/90",
+        vaultLabelClass: "text-sky-200",
+        amountShimmerClass: "gold-shimmer-text",
+        planPillClass: "bg-white/15 text-white",
+        refBarClass: "bg-[#0f3d75]",
+        refTextClass: "text-yellow-300",
+        confettiColors: ["#fbbc05", "#34a853", "#4285f4", "#ea4335", "#ffffff"],
+        canvas: { grad: ["#0f4c81", "#1a73e8", "#00a699"], brand: "#e0f2fe", badgeBg: "rgba(255,255,255,0.22)", badgeTxt: "#ffffff", boxBg: "rgba(12,51,102,0.88)", boxStroke: "#fde047", amt: "#fef08a", plan: "#ffffff", refBg: "#0f3d75", refTxt: "#fde047" }
+      },
+      {
+        id: "phonepe_amethyst",
+        heroClasses: "bg-gradient-to-br from-[#2e1065] via-[#5f259f] to-[#7e22ce]",
+        orbTopClass: "bg-fuchsia-400/25",
+        orbBottomClass: "bg-amber-300/20",
+        brandClass: "text-fuchsia-200",
+        badgeClass: "bg-fuchsia-400/20 border-fuchsia-300/45 text-fuchsia-100",
+        dotClass: "bg-fuchsia-300",
+        vaultFrameClass: "bg-gradient-to-r from-fuchsia-300 via-purple-200 to-amber-300 shadow-purple-950/30",
+        vaultInnerClass: "bg-[#1e0944]/90",
+        vaultLabelClass: "text-purple-200",
+        amountShimmerClass: "violet-shimmer-text",
+        planPillClass: "bg-fuchsia-500/20 text-fuchsia-100",
+        refBarClass: "bg-[#2e1065]",
+        refTextClass: "text-fuchsia-300",
+        confettiColors: ["#e879f9", "#fbbf24", "#c084fc", "#38bdf8", "#ffffff"],
+        canvas: { grad: ["#2e1065", "#5f259f", "#7e22ce"], brand: "#f5d0fe", badgeBg: "rgba(232,121,249,0.22)", badgeTxt: "#fae8ff", boxBg: "rgba(30,9,68,0.88)", boxStroke: "#e879f9", amt: "#f5d0fe", plan: "#fde68a", refBg: "#2e1065", refTxt: "#f0abfc" }
+      },
+      {
+        id: "emerald_mint",
+        heroClasses: "bg-gradient-to-br from-[#022c22] via-[#065f46] to-[#0f766e]",
+        orbTopClass: "bg-emerald-300/25",
+        orbBottomClass: "bg-amber-300/20",
+        brandClass: "text-emerald-200",
+        badgeClass: "bg-emerald-400/20 border-emerald-300/45 text-emerald-100",
+        dotClass: "bg-emerald-300",
+        vaultFrameClass: "bg-gradient-to-r from-emerald-300 via-teal-100 to-amber-300 shadow-emerald-950/30",
+        vaultInnerClass: "bg-[#022c22]/90",
+        vaultLabelClass: "text-emerald-200/80",
+        amountShimmerClass: "mint-shimmer-text",
+        planPillClass: "bg-emerald-400/15 text-emerald-100",
+        refBarClass: "bg-[#064e3b]",
+        refTextClass: "text-emerald-300",
+        confettiColors: ["#34d399", "#fbbf24", "#2dd4bf", "#a7f3d0", "#ffffff"],
+        canvas: { grad: ["#022c22", "#065f46", "#0f766e"], brand: "#a7f3d0", badgeBg: "rgba(52,211,153,0.22)", badgeTxt: "#d1fae5", boxBg: "rgba(2,44,34,0.88)", boxStroke: "#34d399", amt: "#a7f3d0", plan: "#fde68a", refBg: "#064e3b", refTxt: "#6ee7b7" }
+      },
+      {
+        id: "sapphire_fintech",
+        heroClasses: "bg-gradient-to-br from-[#091540] via-[#1b3b8c] to-[#0e7490]",
+        orbTopClass: "bg-cyan-300/25",
+        orbBottomClass: "bg-indigo-400/25",
+        brandClass: "text-cyan-200",
+        badgeClass: "bg-cyan-400/20 border-cyan-300/45 text-cyan-100",
+        dotClass: "bg-cyan-300",
+        vaultFrameClass: "bg-gradient-to-r from-cyan-300 via-sky-100 to-indigo-300 shadow-cyan-950/30",
+        vaultInnerClass: "bg-[#071133]/90",
+        vaultLabelClass: "text-cyan-200/80",
+        amountShimmerClass: "cyan-shimmer-text",
+        planPillClass: "bg-cyan-400/15 text-cyan-100",
+        refBarClass: "bg-[#0b1f54]",
+        refTextClass: "text-cyan-300",
+        confettiColors: ["#38bdf8", "#22d3ee", "#fbbf24", "#818cf8", "#ffffff"],
+        canvas: { grad: ["#091540", "#1b3b8c", "#0e7490"], brand: "#bae6fd", badgeBg: "rgba(34,211,238,0.22)", badgeTxt: "#cffafe", boxBg: "rgba(7,17,51,0.88)", boxStroke: "#38bdf8", amt: "#bae6fd", plan: "#7dd3fc", refBg: "#0b1f54", refTxt: "#67e8f9" }
+      }
+    ];
+
+    function pickRandomReceiptTheme() {
+      const candidates = RECEIPT_THEMES.filter((t) => t.id !== lastReceiptThemeId);
+      const pool = candidates.length ? candidates : RECEIPT_THEMES;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      lastReceiptThemeId = picked.id;
+      currentReceiptTheme = picked;
+      return picked;
+    }
+
+    function applyReceiptTheme(theme) {
+      if (!theme) return;
+      const hero = document.getElementById("resHeroBanner");
+      const orbTop = document.getElementById("resOrbTop");
+      const orbBottom = document.getElementById("resOrbBottom");
+      const brand = document.getElementById("resBrandHeader");
+      const badge = document.getElementById("resStatusBadge");
+      const dot = document.getElementById("resStatusDot");
+      const vaultFrame = document.getElementById("resVaultFrame");
+      const vaultInner = document.getElementById("resVaultInner");
+      const vaultLabel = document.getElementById("resVaultLabel");
+      const amt = document.getElementById("resAmountDisplay");
+      const planPill = document.getElementById("resPlanPill");
+      const refBar = document.getElementById("resRefBar");
+      const refText = document.getElementById("resReferenceId");
+
+      if (hero) hero.className = `relative ${theme.heroClasses} px-6 sm:px-8 pt-8 pb-9 text-center text-white overflow-hidden transition-all duration-500`;
+      if (orbTop) orbTop.className = `absolute -top-20 -right-20 w-56 h-56 rounded-full ${theme.orbTopClass} blur-3xl pointer-events-none`;
+      if (orbBottom) orbBottom.className = `absolute -bottom-20 -left-20 w-56 h-56 rounded-full ${theme.orbBottomClass} blur-3xl pointer-events-none`;
+      if (brand) brand.className = `text-xs font-extrabold uppercase tracking-[0.22em] ${theme.brandClass} mb-3`;
+      if (badge) badge.className = `inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold mb-4 ${theme.badgeClass}`;
+      if (dot) dot.className = `w-2 h-2 rounded-full ${theme.dotClass} animate-pulse`;
+      if (vaultFrame) vaultFrame.className = `mt-6 max-w-sm mx-auto rounded-2xl p-[1.5px] shadow-lg ${theme.vaultFrameClass}`;
+      if (vaultInner) vaultInner.className = `rounded-2xl backdrop-blur px-6 py-5 ${theme.vaultInnerClass}`;
+      if (vaultLabel) vaultLabel.className = `text-[11px] font-bold uppercase tracking-[0.2em] ${theme.vaultLabelClass}`;
+      if (amt) amt.className = `mt-1 text-4xl sm:text-5xl font-black tracking-tight ${theme.amountShimmerClass}`;
+      if (planPill) planPill.className = `mt-2 inline-block px-3 py-1 rounded-full text-xs font-semibold ${theme.planPillClass}`;
+      if (refBar) refBar.className = `p-4 rounded-2xl text-white flex flex-wrap items-center justify-between gap-3 ${theme.refBarClass}`;
+      if (refText) refText.className = `text-base sm:text-lg font-mono font-extrabold tracking-wider mt-0.5 ${theme.refTextClass}`;
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1424,9 +1616,35 @@
       return digits;
     }
 
+    // Mask phone number on Page 3 receipt: first 2 & last 2 digits (e.g., 98XXXXXX10)
+    function maskMobileNumber(raw) {
+      const d = normalizeMobile(raw);
+      if (d.length < 4) return "XXXXXXXXXX";
+      return `${d.slice(0, 2)}${"X".repeat(Math.max(2, d.length - 4))}${d.slice(-2)}`;
+    }
+
     function isValidMobile(raw) {
       const d = normalizeMobile(raw);
       return /^[6-9]\d{9}$/.test(d);
+    }
+
+    // Partial Company Name matcher (case-insensitive, punctuation-tolerant)
+    function normalizeCompanyKey(raw) {
+      return String(raw || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isPartialCompanyMatch(enteredName, storedName) {
+      const a = normalizeCompanyKey(enteredName);
+      const b = normalizeCompanyKey(storedName);
+      if (!a || !b) return false;
+      if (b.includes(a) || a.includes(b)) return true;
+      const enteredTokens = a.split(" ").filter((t) => t.length >= 2);
+      if (enteredTokens.length === 0) return false;
+      return enteredTokens.some((tok) => b.includes(tok));
     }
 
     function formatINR(amount) {
@@ -1448,7 +1666,6 @@
       }
     }
 
-    // Reliable iFrame-safe clipboard copy
     function copyTextToClipboard(text) {
       const str = String(text || "").trim();
       if (!str) return false;
@@ -1563,23 +1780,56 @@
     }
 
     function bindMobileLiveValidation(inputEl, counterEl, feedbackEl) {
+      // Strictly allow only digits 0-9 (no letters, no + - _ # or any symbols, no leading 0 or +91)
+      inputEl.addEventListener("keydown", (e) => {
+        const allowedKeys = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight", "Home", "End", "Enter"];
+        if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey) return;
+        if (!/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          if (feedbackEl) {
+            feedbackEl.textContent = "Only numbers (0–9) are allowed. Do not enter letters, +91, or symbols.";
+            feedbackEl.className = "mt-1.5 text-xs font-semibold text-red-600 min-h-[1rem]";
+          }
+          return;
+        }
+        if (e.key === "0" && inputEl.value.length === 0) {
+          e.preventDefault();
+          if (feedbackEl) {
+            feedbackEl.textContent = "Do not start with 0 or +91. Enter your 10-digit mobile number only.";
+            feedbackEl.className = "mt-1.5 text-xs font-semibold text-red-600 min-h-[1rem]";
+          }
+        }
+      });
+
       const update = () => {
-        const digits = normalizeMobile(inputEl.value);
+        const raw = inputEl.value;
+        // Strip all non-digits, strip leading zeros, and cap strictly at 10 digits
+        let cleaned = raw.replace(/[^0-9]/g, "").replace(/^0+/, "").slice(0, 10);
+        const hadDisallowed = raw !== cleaned;
+        if (inputEl.value !== cleaned) {
+          inputEl.value = cleaned;
+        }
+
         if (counterEl) {
-          counterEl.textContent = `${Math.min(digits.length, 10)}/10`;
-          counterEl.className = digits.length === 10 && isValidMobile(digits)
+          counterEl.textContent = `${cleaned.length}/10`;
+          counterEl.className = cleaned.length === 10 && isValidMobile(cleaned)
             ? "text-xs font-bold text-[#00a699]"
             : "text-xs font-semibold text-slate-400";
         }
         if (!feedbackEl) return;
-        if (!inputEl.value.trim()) {
-          feedbackEl.textContent = "";
-          feedbackEl.className = "mt-1.5 text-xs font-medium text-slate-500 min-h-[1rem]";
-        } else if (digits.length < 10) {
-          feedbackEl.textContent = `Enter ${10 - digits.length} more digit${10 - digits.length === 1 ? "" : "s"}`;
+        if (!cleaned) {
+          if (hadDisallowed) {
+            feedbackEl.textContent = "Enter 10 digits only — no +91, leading 0, letters, or symbols.";
+            feedbackEl.className = "mt-1.5 text-xs font-semibold text-red-600 min-h-[1rem]";
+          } else {
+            feedbackEl.textContent = "";
+            feedbackEl.className = "mt-1.5 text-xs font-medium text-slate-500 min-h-[1rem]";
+          }
+        } else if (cleaned.length < 10) {
+          feedbackEl.textContent = `Enter ${10 - cleaned.length} more digit${10 - cleaned.length === 1 ? "" : "s"}`;
           feedbackEl.className = "mt-1.5 text-xs font-medium text-amber-600 min-h-[1rem]";
-        } else if (!isValidMobile(digits)) {
-          feedbackEl.textContent = "Mobile number must be 10 digits starting with 6, 7, 8, or 9.";
+        } else if (!isValidMobile(cleaned)) {
+          feedbackEl.textContent = "Mobile number must be 10 digits starting with 6, 7, 8, or 9 (no +91 or 0).";
           feedbackEl.className = "mt-1.5 text-xs font-semibold text-red-600 min-h-[1rem]";
         } else {
           feedbackEl.textContent = "✓ Valid 10-digit mobile number";
@@ -1590,7 +1840,36 @@
       return update;
     }
 
-    // ==================== BRANDING & VIEW ROUTING ====================
+    function showAlreadyClaimedAlert(companyDisplayName, cleanMobile, redemptionRecord) {
+      const el = document.getElementById("page1Alert");
+      if (!el) return;
+      el.className = "mb-5 p-4 rounded-xl text-sm font-semibold border bg-amber-50 border-amber-300 text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      el.innerHTML = "";
+
+      const msg = document.createElement("span");
+      msg.textContent = `Cashback has already been claimed for ${companyDisplayName} (+91 ${maskMobileNumber(cleanMobile)}). Reference ID: ${redemptionRecord.referenceId}`;
+
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-[#2e3192] hover:bg-[#1f2275] transition shadow-sm shrink-0 cursor-pointer";
+      dlBtn.textContent = "Download Receipt";
+      dlBtn.addEventListener("click", () => {
+        lastReceiptRecord = {
+          ...redemptionRecord,
+          companyName: redemptionRecord.companyName || companyDisplayName
+        };
+        renderPage3Receipt(lastReceiptRecord);
+        setCustomerStep(3);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Cashback receipt opened — click Download Receipt Image below to save.", "info");
+      });
+
+      el.appendChild(msg);
+      el.appendChild(dlBtn);
+      el.classList.remove("hidden");
+    }
+
+    // ==================== BRANDING, ROUTING & 5-CLICK HIDDEN ADMIN ACCESS ====================
     function applyBranding() {
       const s = getSettings();
       document.documentElement.style.setProperty("--primary", s.primaryColor || DEFAULT_SETTINGS.primaryColor);
@@ -1607,7 +1886,7 @@
 
       const logoImg = document.getElementById("navLogoImg");
       const logoFallback = document.getElementById("navLogoFallback");
-      if (s.logoDataUrl) {
+      if (s.logoDataUrl && isSafeImageDataUrl(s.logoDataUrl)) {
         logoImg.src = s.logoDataUrl;
         logoImg.classList.remove("hidden");
         logoFallback.classList.add("hidden");
@@ -1641,15 +1920,11 @@
       document.getElementById("adminDashboardView").classList.toggle("hidden", viewName !== "adminDashboard");
 
       const navPortalBtn = document.getElementById("navPortalBtn");
-      const navAdminBtn = document.getElementById("navAdminBtn");
       if (viewName === "customer") {
         applyBranding();
         navPortalBtn.classList.add("hidden");
-        navAdminBtn.classList.remove("hidden");
-        navAdminBtn.textContent = isAdminLoggedIn ? "Admin Dashboard" : "Admin Login";
       } else {
         navPortalBtn.classList.remove("hidden");
-        navAdminBtn.classList.add("hidden");
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1660,18 +1935,55 @@
       document.getElementById("page3Card").classList.toggle("hidden", step !== 3);
     }
 
-    document.getElementById("navHomeBtn").addEventListener("click", () => showMainView("customer"));
-    document.getElementById("navPortalBtn").addEventListener("click", () => showMainView("customer"));
-    document.getElementById("navAdminBtn").addEventListener("click", () => {
-      if (isAdminLoggedIn) {
-        showMainView("adminDashboard");
-        refreshAllAdminTables();
-      } else {
-        showMainView("adminLogin");
+    // Secret 5-Click on IM Logo opens Hidden Admin Login; normal click always returns to First Page (Page 1)
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    document.getElementById("navHomeBtn").addEventListener("click", () => {
+      logoClickCount += 1;
+      clearTimeout(logoClickTimer);
+
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        if (isAdminLoggedIn) {
+          showMainView("adminDashboard");
+          refreshAllAdminTables();
+        } else {
+          showMainView("adminLogin");
+        }
+        return;
       }
+
+      logoClickTimer = setTimeout(() => {
+        logoClickCount = 0;
+      }, 2500);
+
+      verifiedCompany = null;
+      selectedPlan = "";
+      showInlineAlert("page1Alert", "");
+      showInlineAlert("page2Alert", "");
+      showMainView("customer");
+      setCustomerStep(1);
     });
 
-    // ==================== PAGE 1: REGISTERED MOBILE VERIFICATION ====================
+    document.getElementById("navPortalBtn").addEventListener("click", () => {
+      showMainView("customer");
+      setCustomerStep(1);
+    });
+
+    function checkHashForAdmin() {
+      if (window.location.hash && window.location.hash.toLowerCase() === "#admin") {
+        if (isAdminLoggedIn) {
+          showMainView("adminDashboard");
+          refreshAllAdminTables();
+        } else {
+          showMainView("adminLogin");
+        }
+      }
+    }
+    window.addEventListener("hashchange", checkHashForAdmin);
+
+    // ==================== PAGE 1: COMPANY NAME (PARTIAL MATCH) + REGISTERED MOBILE ====================
+    const inputCompanyNameEl = document.getElementById("inputCompanyName");
     const inputMobileEl = document.getElementById("inputMobile");
     bindMobileLiveValidation(
       inputMobileEl,
@@ -1683,21 +1995,39 @@
       e.preventDefault();
       showInlineAlert("page1Alert", "");
 
-      const cleanMobile = normalizeMobile(inputMobileEl.value);
+      const enteredCompanyName = sanitizeText(inputCompanyNameEl.value, 120);
+      const rawMobile = inputMobileEl.value.trim();
 
-      if (!isValidMobile(cleanMobile)) {
-        showInlineAlert("page1Alert", "Verification failed. Please enter a valid registered mobile number.");
+      // Block continuation if Company Name is empty (cannot continue with only mobile number)
+      if (!enteredCompanyName) {
+        showInlineAlert("page1Alert", "Please enter your company name to continue.");
+        inputCompanyNameEl.focus();
+        return;
+      }
+
+      // Strictly require 10 numeric digits only (no +91, no leading 0, no letters or symbols)
+      if (!/^[6-9]\d{9}$/.test(rawMobile)) {
+        showInlineAlert("page1Alert", "Verification failed. Please enter a valid 10-digit mobile number only (no +91, 0, letters, or symbols).");
         inputMobileEl.focus();
         return;
       }
 
-      const registeredNumbers = getCompanies();
-      const matched = registeredNumbers.find(
+      const cleanMobile = rawMobile;
+
+      const registeredCompanies = getCompanies();
+      const matched = registeredCompanies.find(
         (c) => normalizeMobile(c.mobile) === cleanMobile
       );
 
       if (!matched) {
-        showInlineAlert("page1Alert", "Verification failed. Please enter a valid registered mobile number.");
+        showInlineAlert("page1Alert", "Verification failed. Registered mobile number not found in our database.");
+        return;
+      }
+
+      // Partial match check on company name against stored company name
+      if (matched.name && !isPartialCompanyMatch(enteredCompanyName, matched.name)) {
+        showInlineAlert("page1Alert", "Verification failed. Company name does not match our records for this mobile number.");
+        inputCompanyNameEl.focus();
         return;
       }
 
@@ -1705,15 +2035,16 @@
         (r) => normalizeMobile(r.mobile) === cleanMobile
       );
       if (existingRedemption) {
-        showInlineAlert(
-          "page1Alert",
-          `Cashback has already been claimed for +91 ${cleanMobile}. Reference ID: ${existingRedemption.referenceId}`
-        );
+        showAlreadyClaimedAlert(matched.name || enteredCompanyName, cleanMobile, existingRedemption);
         return;
       }
 
-      verifiedCompany = matched;
+      verifiedCompany = {
+        ...matched,
+        name: matched.name || enteredCompanyName
+      };
       selectedPlan = "";
+      document.getElementById("verifiedCompanyLabel").textContent = verifiedCompany.name;
       document.getElementById("verifiedMobileLabel").textContent = `+91 ${cleanMobile}`;
       document.getElementById("inputCashbackCode").value = "";
       showInlineAlert("page2Alert", "");
@@ -1771,7 +2102,7 @@
         return;
       }
 
-      const enteredCode = document.getElementById("inputCashbackCode").value.trim().toUpperCase();
+      const enteredCode = sanitizeText(document.getElementById("inputCashbackCode").value, 40).toUpperCase();
       if (!enteredCode) {
         showInlineAlert("page2Alert", "Please enter your cashback offer code.");
         return;
@@ -1794,6 +2125,7 @@
       const record = {
         id: `red_${Date.now()}`,
         referenceId: generateReferenceId(),
+        companyName: verifiedCompany.name || "—",
         mobile: normalizeMobile(verifiedCompany.mobile),
         plan: selectedPlan,
         code: enteredCode,
@@ -1811,7 +2143,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // ==================== PAGE 3: RECEIPT, COPY REF ID & WHATSAPP IMAGE ====================
+    // ==================== PAGE 3: DYNAMIC RECEIPT, MASKED MOBILE & WHATSAPP IMAGE ====================
     function animateCashbackAmount(targetAmount) {
       const el = document.getElementById("resAmountDisplay");
       const duration = 850;
@@ -1826,11 +2158,13 @@
       requestAnimationFrame(step);
     }
 
-    function launchConfetti() {
+    function launchConfetti(colorsOverride) {
       const layer = document.getElementById("confettiLayer");
       if (!layer) return;
       layer.innerHTML = "";
-      const colors = ["#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#ffffff"];
+      const colors = Array.isArray(colorsOverride) && colorsOverride.length
+        ? colorsOverride
+        : ["#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#ffffff"];
       for (let i = 0; i < 36; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti-piece";
@@ -1844,16 +2178,20 @@
     }
 
     function renderPage3Receipt(record) {
+      const theme = pickRandomReceiptTheme();
+      applyReceiptTheme(theme);
+
       document.getElementById("resPlanPill").textContent = `Selected Plan: ${record.plan}`;
       document.getElementById("resReferenceId").textContent = record.referenceId;
-      document.getElementById("resMobile").textContent = `+91 ${record.mobile}`;
+      document.getElementById("resCompanyName").textContent = record.companyName || "—";
+      document.getElementById("resMobile").textContent = `+91 ${maskMobileNumber(record.mobile)}`;
       document.getElementById("resPlanName").textContent = record.plan;
       document.getElementById("resPromoCode").textContent = record.code;
       document.getElementById("resTimestamp").textContent = formatDateTime(record.redeemedAt);
       document.getElementById("paySubscriptionBtnText").textContent = `Pay Subscription Plan (${record.plan})`;
 
       animateCashbackAmount(record.amount);
-      launchConfetti();
+      launchConfetti(theme.confettiColors);
     }
 
     function handleCopyRefId() {
@@ -1882,9 +2220,11 @@
     function generateReceiptImageBlob(record) {
       return new Promise((resolve, reject) => {
         try {
+          const theme = currentReceiptTheme || RECEIPT_THEMES[0];
+          const c = theme.canvas;
           const canvas = document.createElement("canvas");
           const W = 900;
-          const H = 1040;
+          const H = 1120;
           canvas.width = W;
           canvas.height = H;
           const ctx = canvas.getContext("2d");
@@ -1908,9 +2248,9 @@
 
           const heroH = 390;
           const grad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + heroH);
-          grad.addColorStop(0, "#020617");
-          grad.addColorStop(0.55, "#0f172a");
-          grad.addColorStop(1, "#1e1b4b");
+          grad.addColorStop(0, c.grad[0]);
+          grad.addColorStop(0.55, c.grad[1]);
+          grad.addColorStop(1, c.grad[2]);
 
           ctx.save();
           ctx.beginPath();
@@ -1922,15 +2262,15 @@
 
           const brandName = getSettings().brandName || "IM Cashback";
           ctx.textAlign = "center";
-          ctx.fillStyle = "#fcd34d";
+          ctx.fillStyle = c.brand;
           ctx.font = "800 20px Inter, Arial, sans-serif";
           ctx.fillText(brandName.toUpperCase(), W / 2, cardY + 62);
 
-          ctx.fillStyle = "rgba(16, 185, 129, 0.18)";
+          ctx.fillStyle = c.badgeBg;
           ctx.beginPath();
           ctx.roundRect(W / 2 - 145, cardY + 84, 290, 38, 19);
           ctx.fill();
-          ctx.fillStyle = "#6ee7b7";
+          ctx.fillStyle = c.badgeTxt;
           ctx.font = "700 17px Inter, Arial, sans-serif";
           ctx.fillText("✓ CASHBACK CLAIMED & VERIFIED", W / 2, cardY + 109);
 
@@ -1938,23 +2278,23 @@
           const boxH = 180;
           const boxX = (W - boxW) / 2;
           const boxY = cardY + 154;
-          ctx.fillStyle = "rgba(2, 6, 23, 0.85)";
+          ctx.fillStyle = c.boxBg;
           ctx.beginPath();
           ctx.roundRect(boxX, boxY, boxW, boxH, 24);
           ctx.fill();
-          ctx.strokeStyle = "#f59e0b";
+          ctx.strokeStyle = c.boxStroke;
           ctx.lineWidth = 2.5;
           ctx.stroke();
 
-          ctx.fillStyle = "#94a3b8";
+          ctx.fillStyle = "#cbd5e1";
           ctx.font = "700 15px Inter, Arial, sans-serif";
           ctx.fillText("APPROVED CASHBACK REWARD", W / 2, boxY + 42);
 
-          ctx.fillStyle = "#fde68a";
+          ctx.fillStyle = c.amt;
           ctx.font = "900 72px Inter, Arial, sans-serif";
           ctx.fillText(formatINR(record.amount), W / 2, boxY + 118);
 
-          ctx.fillStyle = "#fbbf24";
+          ctx.fillStyle = c.plan;
           ctx.font = "700 18px Inter, Arial, sans-serif";
           ctx.fillText(`Selected Plan: ${record.plan}`, W / 2, boxY + 156);
 
@@ -1968,8 +2308,8 @@
           ctx.stroke();
           ctx.restore();
 
-          const refY = cardY + heroH + 38;
-          ctx.fillStyle = "#0f172a";
+          const refY = cardY + heroH + 34;
+          ctx.fillStyle = c.refBg;
           ctx.beginPath();
           ctx.roundRect(cardX + 42, refY, cardW - 84, 86, 18);
           ctx.fill();
@@ -1979,18 +2319,19 @@
           ctx.font = "700 14px Inter, Arial, sans-serif";
           ctx.fillText("UNIQUE REFERENCE ID", cardX + 68, refY + 32);
 
-          ctx.fillStyle = "#fcd34d";
+          ctx.fillStyle = c.refTxt;
           ctx.font = "800 28px monospace";
           ctx.fillText(record.referenceId, cardX + 68, refY + 67);
 
           const rows = [
-            ["Registered Mobile", `+91 ${record.mobile}`],
+            ["Company Name", record.companyName || "—"],
+            ["Registered Mobile", `+91 ${maskMobileNumber(record.mobile)}`],
             ["Selected Plan", record.plan],
             ["Promo Code Applied", record.code],
             ["Claimed On", formatDateTime(record.redeemedAt)]
           ];
 
-          let curY = refY + 118;
+          let curY = refY + 114;
           rows.forEach(([label, val]) => {
             ctx.fillStyle = "#f8fafc";
             ctx.beginPath();
@@ -2008,7 +2349,7 @@
             ctx.fillStyle = "#0f172a";
             ctx.font = "800 21px Inter, Arial, sans-serif";
             ctx.fillText(String(val).slice(0, 44), cardX + 64, curY + 54);
-            curY += 82;
+            curY += 80;
           });
 
           ctx.textAlign = "center";
@@ -2017,7 +2358,7 @@
           ctx.fillText(
             "Note: Once your payment is completed, your cashback amount will be credited within 24 hours.",
             W / 2,
-            cardY + cardH - 34
+            cardY + cardH - 30
           );
 
           canvas.toBlob((blob) => {
@@ -2067,7 +2408,7 @@
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
           const text = encodeURIComponent(
-            `${getSettings().brandName} Receipt\nMobile: +91 ${lastReceiptRecord.mobile}\nPlan: ${lastReceiptRecord.plan}\nCashback: ${formatINR(lastReceiptRecord.amount)}\nRef ID: ${lastReceiptRecord.referenceId}`
+            `${getSettings().brandName} Receipt\nCompany: ${lastReceiptRecord.companyName || "—"}\nMobile: +91 ${maskMobileNumber(lastReceiptRecord.mobile)}\nPlan: ${lastReceiptRecord.plan}\nCashback: ${formatINR(lastReceiptRecord.amount)}\nRef ID: ${lastReceiptRecord.referenceId}`
           );
           window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
           showToast("Receipt image downloaded — attach it in WhatsApp!", "info");
@@ -2079,24 +2420,41 @@
       }
     });
 
-    // ==================== ADMIN AUTH & TABS ====================
+    // ==================== ADMIN AUTH (BRUTE-FORCE LOCKOUT & HASHED PASSWORDS) ====================
     document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const alertEl = document.getElementById("adminLoginAlert");
       alertEl.classList.add("hidden");
 
-      const user = document.getElementById("adminLoginUser").value.trim();
+      const now = Date.now();
+      if (now < adminLockoutUntil) {
+        const secs = Math.ceil((adminLockoutUntil - now) / 1000);
+        alertEl.textContent = `Too many failed attempts. Please wait ${secs} seconds before trying again.`;
+        alertEl.classList.remove("hidden");
+        return;
+      }
+
+      const user = sanitizeText(document.getElementById("adminLoginUser").value, 100);
       const pass = document.getElementById("adminLoginPass").value;
       const creds = getAdminCreds();
 
-      if (user.toLowerCase() === creds.username.toLowerCase() && pass === creds.password) {
+      if (user.toLowerCase() === creds.username.toLowerCase() && verifyAdminPassword(pass, creds)) {
+        adminFailedAttempts = 0;
+        adminLockoutUntil = 0;
         isAdminLoggedIn = true;
         document.getElementById("adminLoginPass").value = "";
         showMainView("adminDashboard");
         refreshAllAdminTables();
         showToast("Welcome to the Admin Dashboard!", "success");
       } else {
-        alertEl.textContent = "Invalid admin username or password.";
+        adminFailedAttempts += 1;
+        if (adminFailedAttempts >= 5) {
+          adminLockoutUntil = Date.now() + 30000;
+          adminFailedAttempts = 0;
+          alertEl.textContent = "Too many failed attempts. Login locked for 30 seconds.";
+        } else {
+          alertEl.textContent = `Invalid admin username or password (${5 - adminFailedAttempts} attempts remaining).`;
+        }
         alertEl.classList.remove("hidden");
       }
     });
@@ -2104,6 +2462,7 @@
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
       isAdminLoggedIn = false;
       showMainView("customer");
+      setCustomerStep(1);
       showToast("Logged out of Admin Panel.", "info");
     });
 
@@ -2142,13 +2501,14 @@
 
       const tbody = document.getElementById("recentRedemptionsTbody");
       if (redemptions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No redemptions recorded yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No redemptions recorded yet.</td></tr>`;
         return;
       }
       tbody.innerHTML = redemptions.slice(0, 8).map((r) => `
         <tr>
           <td class="py-2.5 pr-4 text-slate-600 whitespace-nowrap">${escapeHtml(formatDateTime(r.redeemedAt))}</td>
           <td class="py-2.5 pr-4 font-mono font-bold text-slate-800 whitespace-nowrap">${escapeHtml(r.referenceId)}</td>
+          <td class="py-2.5 pr-4 font-semibold text-slate-900">${escapeHtml(r.companyName || "—")}</td>
           <td class="py-2.5 pr-4 text-slate-700 whitespace-nowrap">+91 ${escapeHtml(r.mobile)}</td>
           <td class="py-2.5 pr-4 text-slate-700 whitespace-nowrap">${escapeHtml(r.plan)}</td>
           <td class="py-2.5 pr-4 font-mono font-bold text-[#2e3192]">${escapeHtml(r.code)}</td>
@@ -2227,9 +2587,18 @@
     document.getElementById("setLogoFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      if (file.size > 1024 * 1024) {
+        showToast("Logo image must be under 1 MB.", "error");
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
-        pendingLogoDataUrl = String(reader.result || "");
+        const res = String(reader.result || "");
+        if (!isSafeImageDataUrl(res)) {
+          showToast("Unsupported image format. Please use PNG, JPG, WEBP, or GIF.", "error");
+          return;
+        }
+        pendingLogoDataUrl = res;
         showToast("Logo loaded. Click 'Save Website Settings' to apply.", "info");
       };
       reader.readAsDataURL(file);
@@ -2243,7 +2612,7 @@
 
     document.getElementById("settingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const cleanedPlans = editablePlansDraft.map((p) => p.trim()).filter(Boolean);
+      const cleanedPlans = editablePlansDraft.map((p) => sanitizeText(p, 60)).filter(Boolean);
       if (cleanedPlans.length === 0) {
         showToast("Please keep at least one subscription plan option.", "error");
         return;
@@ -2251,33 +2620,33 @@
 
       const howLines = document.getElementById("setHowItWorks").value
         .split("\n")
-        .map((l) => l.trim())
+        .map((l) => sanitizeText(l, 220))
         .filter(Boolean);
 
       const updatedSettings = {
         ...getSettings(),
-        brandName: document.getElementById("setBrandName").value.trim() || DEFAULT_SETTINGS.brandName,
+        brandName: sanitizeText(document.getElementById("setBrandName").value, 60) || DEFAULT_SETTINGS.brandName,
         bgStyle: document.getElementById("setBgStyle").value || "indiamart",
         primaryColor: document.getElementById("setPrimaryColor").value || DEFAULT_SETTINGS.primaryColor,
         secondaryColor: document.getElementById("setSecondaryColor").value || DEFAULT_SETTINGS.secondaryColor,
-        logoDataUrl: pendingLogoDataUrl,
-        page1Heading: document.getElementById("setPage1Heading").value.trim() || DEFAULT_SETTINGS.page1Heading,
-        page1Subheading: document.getElementById("setPage1Subheading").value.trim() || DEFAULT_SETTINGS.page1Subheading,
-        page2Heading: document.getElementById("setPage2Heading").value.trim() || DEFAULT_SETTINGS.page2Heading,
-        page2PlanQuestion: document.getElementById("setPage2PlanQuestion").value.trim() || DEFAULT_SETTINGS.page2PlanQuestion,
+        logoDataUrl: pendingLogoDataUrl && isSafeImageDataUrl(pendingLogoDataUrl) ? pendingLogoDataUrl : "",
+        page1Heading: sanitizeText(document.getElementById("setPage1Heading").value, 140) || DEFAULT_SETTINGS.page1Heading,
+        page1Subheading: sanitizeText(document.getElementById("setPage1Subheading").value, 260) || DEFAULT_SETTINGS.page1Subheading,
+        page2Heading: sanitizeText(document.getElementById("setPage2Heading").value, 140) || DEFAULT_SETTINGS.page2Heading,
+        page2PlanQuestion: sanitizeText(document.getElementById("setPage2PlanQuestion").value, 140) || DEFAULT_SETTINGS.page2PlanQuestion,
         plans: cleanedPlans,
         howItWorks: howLines.length ? howLines : DEFAULT_SETTINGS.howItWorks,
-        contactDetails: document.getElementById("setContactDetails").value.trim(),
-        footerText: document.getElementById("setFooterText").value.trim()
+        contactDetails: sanitizeText(document.getElementById("setContactDetails").value, 160),
+        footerText: sanitizeText(document.getElementById("setFooterText").value, 160)
       };
 
-      const newUser = document.getElementById("newAdminUsername").value.trim();
+      const newUser = sanitizeText(document.getElementById("newAdminUsername").value, 100);
       const newPass = document.getElementById("newAdminPassword").value;
       if (newUser) {
         const curCreds = getAdminCreds();
         writeStore(STORAGE_KEYS.creds, {
           username: newUser,
-          password: newPass ? newPass : curCreds.password
+          passwordHash: newPass ? hashSecret(newPass) : curCreds.passwordHash
         });
         document.getElementById("newAdminPassword").value = "";
       }
@@ -2287,7 +2656,6 @@
       applyBranding();
       refreshAllAdminTables();
 
-      // Also save GitHub sync inputs if the user typed them before clicking Save Website Settings
       const typedGhRepo = document.getElementById("setGhRepo").value.trim();
       const typedGhBranch = document.getElementById("setGhBranch").value.trim() || "main";
       const typedGhToken = document.getElementById("setGhToken").value.trim();
@@ -2296,7 +2664,7 @@
       }
 
       const ghCfg = getGithubSyncConfig();
-      const hasSync = Boolean(getCloudSyncUrl() || (ghCfg.repo && ghCfg.token) || ghCfg.token);
+      const hasSync = Boolean(getCloudSyncUrl() || ghCfg.token);
       if (hasSync) {
         const synced = await triggerAutoSync(false);
         if (synced) {
@@ -2398,7 +2766,8 @@
       }
     });
 
-    // ==================== ADMIN TAB 3: REGISTERED NUMBERS ====================
+    // ==================== ADMIN TAB 3: REGISTERED COMPANIES ====================
+    const compNameInput = document.getElementById("compNameInput");
     const compMobileInput = document.getElementById("compMobileInput");
     const updateCompMobileValidation = bindMobileLiveValidation(
       compMobileInput,
@@ -2408,8 +2777,9 @@
 
     function resetCompanyForm() {
       document.getElementById("editCompanyId").value = "";
+      compNameInput.value = "";
       compMobileInput.value = "";
-      document.getElementById("companyFormTitle").textContent = "Add Registered Mobile Number";
+      document.getElementById("companyFormTitle").textContent = "Add Registered Company";
       document.getElementById("cancelEditCompanyBtn").classList.add("hidden");
       updateCompMobileValidation();
     }
@@ -2419,8 +2789,13 @@
     document.getElementById("companyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("editCompanyId").value;
+      const name = sanitizeText(compNameInput.value, 120);
       const mobile = normalizeMobile(compMobileInput.value);
 
+      if (!name) {
+        showToast("Enter a company name.", "error");
+        return;
+      }
       if (!isValidMobile(mobile)) {
         showToast("Enter a valid 10-digit mobile number.", "error");
         return;
@@ -2435,31 +2810,32 @@
 
       if (editId) {
         const idx = companies.findIndex((c) => c.id === editId);
-        if (idx !== -1) companies[idx] = { ...companies[idx], mobile };
+        if (idx !== -1) companies[idx] = { ...companies[idx], name, mobile };
       } else {
-        companies.unshift({ id: `comp_${Date.now()}`, mobile });
+        companies.unshift({ id: `comp_${Date.now()}`, name, mobile });
       }
       const syncPromise = saveCompanies(companies);
       resetCompanyForm();
       renderCompaniesTable();
       renderStatsTab();
       await syncPromise;
-      showToast(editId ? "Changes completed! Mobile number updated." : "Changes completed! Mobile number added.", "success");
+      showToast(editId ? "Changes completed! Company updated." : "Changes completed! Company added.", "success");
     });
 
     function renderCompaniesTable() {
       const q = document.getElementById("companySearchInput").value.trim().toLowerCase();
       const companies = getCompanies().filter(
-        (c) => !q || normalizeMobile(c.mobile).includes(q)
+        (c) => !q || String(c.name || "").toLowerCase().includes(q) || normalizeMobile(c.mobile).includes(q)
       );
       const tbody = document.getElementById("companiesTbody");
       if (companies.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="2" class="py-6 text-center text-slate-400">No matching mobile numbers found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">No matching companies found.</td></tr>`;
         return;
       }
       tbody.innerHTML = companies.map((c) => `
         <tr>
-          <td class="py-2.5 pr-4 font-mono font-semibold text-slate-900">+91 ${escapeHtml(normalizeMobile(c.mobile))}</td>
+          <td class="py-2.5 pr-4 font-semibold text-slate-900">${escapeHtml(c.name || "—")}</td>
+          <td class="py-2.5 pr-4 font-mono font-semibold text-slate-700 whitespace-nowrap">+91 ${escapeHtml(normalizeMobile(c.mobile))}</td>
           <td class="py-2.5 text-right whitespace-nowrap space-x-2">
             <button type="button" data-edit-comp="${escapeHtml(c.id)}" class="text-xs font-bold text-[#2e3192] hover:underline">Edit</button>
             <button type="button" data-del-comp="${escapeHtml(c.id)}" class="text-xs font-bold text-red-600 hover:underline">Delete</button>
@@ -2472,8 +2848,9 @@
           const item = getCompanies().find((c) => c.id === btn.dataset.editComp);
           if (!item) return;
           document.getElementById("editCompanyId").value = item.id;
+          compNameInput.value = item.name || "";
           compMobileInput.value = normalizeMobile(item.mobile);
-          document.getElementById("companyFormTitle").textContent = "Edit Registered Mobile Number";
+          document.getElementById("companyFormTitle").textContent = "Edit Registered Company";
           document.getElementById("cancelEditCompanyBtn").classList.remove("hidden");
           updateCompMobileValidation();
         });
@@ -2482,12 +2859,12 @@
       tbody.querySelectorAll("[data-del-comp]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.delComp;
-          openConfirmModal("Delete Mobile Number", "Remove this registered mobile number from the database?", async () => {
+          openConfirmModal("Delete Company", "Remove this registered company from the database?", async () => {
             const syncPromise = saveCompanies(getCompanies().filter((c) => c.id !== id));
             renderCompaniesTable();
             renderStatsTab();
             await syncPromise;
-            showToast("Changes completed! Mobile number deleted.", "info");
+            showToast("Changes completed! Company deleted.", "info");
           });
         });
       });
@@ -2511,11 +2888,15 @@
 
         lines.forEach((line, index) => {
           const parts = line.split(",").map((p) => p.replace(/^"|"$/g, "").trim());
-          const foundMobile = parts.map((p) => normalizeMobile(p)).find((m) => isValidMobile(m));
-          if (foundMobile && !existingSet.has(foundMobile)) {
-            companies.unshift({ id: `comp_${Date.now()}_${index}`, mobile: foundMobile });
-            existingSet.add(foundMobile);
-            added++;
+          const mobileIdx = parts.findIndex((p) => isValidMobile(normalizeMobile(p)));
+          if (mobileIdx !== -1) {
+            const foundMobile = normalizeMobile(parts[mobileIdx]);
+            const namePart = parts.find((p, i) => i !== mobileIdx && p.length > 0) || `Company ${foundMobile.slice(-4)}`;
+            if (!existingSet.has(foundMobile)) {
+              companies.unshift({ id: `comp_${Date.now()}_${index}`, name: sanitizeText(namePart, 120), mobile: foundMobile });
+              existingSet.add(foundMobile);
+              added++;
+            }
           }
         });
 
@@ -2525,9 +2906,9 @@
           renderStatsTab();
           fileInput.value = "";
           await syncPromise;
-          showToast(`Changes completed! Imported ${added} mobile number${added === 1 ? "" : "s"}.`, "success");
+          showToast(`Changes completed! Imported ${added} compan${added === 1 ? "y" : "ies"}.`, "success");
         } else {
-          showToast("No new valid 10-digit mobile numbers found in CSV.", "error");
+          showToast("No new valid entries found in CSV (use Company Name,Mobile).", "error");
         }
       } catch (err) {
         showToast("Failed to read CSV file.", "error");
@@ -2567,7 +2948,7 @@
     document.getElementById("offerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("editOfferId").value;
-      const code = document.getElementById("offerCodeInput").value.trim().toUpperCase();
+      const code = sanitizeText(document.getElementById("offerCodeInput").value, 40).toUpperCase();
       const active = document.getElementById("offerActiveInput").checked;
 
       if (!code) {
@@ -2658,6 +3039,7 @@
       const rows = getRedemptions().filter((r) => {
         if (!q) return true;
         return (
+          String(r.companyName || "").toLowerCase().includes(q) ||
           String(r.mobile || "").includes(q) ||
           String(r.referenceId || "").toLowerCase().includes(q) ||
           String(r.code || "").toLowerCase().includes(q) ||
@@ -2667,7 +3049,7 @@
 
       const tbody = document.getElementById("redemptionsTbody");
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No redemptions found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No redemptions found.</td></tr>`;
         return;
       }
 
@@ -2675,6 +3057,7 @@
         <tr>
           <td class="py-2.5 pr-4 text-slate-600 whitespace-nowrap">${escapeHtml(formatDateTime(r.redeemedAt))}</td>
           <td class="py-2.5 pr-4 font-mono font-bold text-slate-800 whitespace-nowrap">${escapeHtml(r.referenceId)}</td>
+          <td class="py-2.5 pr-4 font-semibold text-slate-900">${escapeHtml(r.companyName || "—")}</td>
           <td class="py-2.5 pr-4 text-slate-700 whitespace-nowrap">+91 ${escapeHtml(r.mobile)}</td>
           <td class="py-2.5 pr-4 text-slate-700 whitespace-nowrap">${escapeHtml(r.plan)}</td>
           <td class="py-2.5 pr-4 font-mono font-bold text-[#2e3192]">${escapeHtml(r.code)}</td>
@@ -2691,13 +3074,14 @@
         showToast("No redemptions to export.", "info");
         return;
       }
-      const header = ["Date", "Reference ID", "Registered Mobile", "Selected Plan", "Offer Code", "Cashback Amount"];
+      const header = ["Date", "Reference ID", "Company Name", "Registered Mobile", "Selected Plan", "Offer Code", "Cashback Amount"];
       const csvLines = [
         header.join(","),
         ...rows.map((r) =>
           [
             formatDateTime(r.redeemedAt),
             r.referenceId,
+            r.companyName || "—",
             `+91 ${r.mobile}`,
             r.plan,
             r.code,
@@ -2728,6 +3112,7 @@
     syncEmbeddedIfNewer();
     applyBranding();
     setCustomerStep(1);
+    checkHashForAdmin();
     pullFromGithubJson().then(() => pullFromCloudSync());
   </script>
 </body>
